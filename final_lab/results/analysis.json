@@ -1,0 +1,1548 @@
+{
+  "toy": {
+    "SRRIP": 8,
+    "SRRIP+recency": 8,
+    "SRRIP+oracle tie": 5,
+    "MIN": 5
+  },
+  "cases": [
+    {
+      "case": "mixed-4",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 4,
+      "cache_bytes": 65536,
+      "requests": 155520,
+      "unique_blocks": 576,
+      "sets_accessed": 48,
+      "pc_known": 155520,
+      "top_pcs": [
+        [
+          "0x1000c",
+          155520
+        ]
+      ],
+      "live_tag_misses": 138192,
+      "read_outcome_disagreements": 5808,
+      "live_ties": {
+        "1": 40272,
+        "2": 34464,
+        "3": 34512,
+        "4": 28752
+      },
+      "live_tie_fraction": 0.7081739130434783,
+      "replay_ties": {
+        "1": 37392,
+        "2": 35952,
+        "3": 35952,
+        "4": 34512
+      },
+      "opportunities": {
+        "better_tie_restricted": 50256,
+        "better_tie_unrestricted": 43008,
+        "same_tie_restricted": 38736,
+        "same_tie_unrestricted": 11808
+      },
+      "examples": {
+        "better_tie_unrestricted": {
+          "request": 241,
+          "set": 64,
+          "incoming_block": 1088,
+          "highest_rrpv": 2,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 1,
+              "next_request": 529
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 2,
+              "next_request": 577
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 2,
+              "next_request": 625
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 2,
+              "next_request": 817
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 289,
+          "set": 64,
+          "incoming_block": 1344,
+          "highest_rrpv": 3,
+          "default_way": 2,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 2,
+              "next_request": 529
+            },
+            {
+              "way": 1,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": 865
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 3,
+              "next_request": 625
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 3,
+              "next_request": 817
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 337,
+          "set": 64,
+          "incoming_block": 1600,
+          "highest_rrpv": 3,
+          "default_way": 3,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 2,
+              "next_request": 529
+            },
+            {
+              "way": 1,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": 865
+            },
+            {
+              "way": 2,
+              "block": 1344,
+              "rrpv": 2,
+              "next_request": 913
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 3,
+              "next_request": 817
+            }
+          ]
+        },
+        "same_tie_unrestricted": {
+          "request": 817,
+          "set": 64,
+          "incoming_block": 832,
+          "highest_rrpv": 2,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 320,
+              "rrpv": 1,
+              "next_request": 1057
+            },
+            {
+              "way": 1,
+              "block": 576,
+              "rrpv": 2,
+              "next_request": 1393
+            },
+            {
+              "way": 2,
+              "block": 2624,
+              "rrpv": 2,
+              "next_request": 1201
+            },
+            {
+              "way": 3,
+              "block": 2880,
+              "rrpv": 2,
+              "next_request": 1249
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 144000,
+        "SRRIP+recency": 144000,
+        "SRRIP+oracle tie": 136800,
+        "MIN": 100896
+      },
+      "oracle_gap_closed": 0.16703786191536749,
+      "stats": {
+        "simTicks": 14254047000,
+        "hostSeconds": 14.29,
+        "simInsts": 466565,
+        "system.cpu.numCycles": 14254048,
+        "system.l2cache.demandMisses::total": 138195,
+        "system.l2cache.replacements": 138000
+      },
+      "windows": [
+        {
+          "case": "mixed-4",
+          "window": 1,
+          "requests": 31104,
+          "first_tick": 118000,
+          "last_tick": 2847954000,
+          "SRRIP": 28800,
+          "SRRIP+recency": 28800,
+          "SRRIP+oracle tie": 27360,
+          "MIN": 20256
+        },
+        {
+          "case": "mixed-4",
+          "window": 2,
+          "requests": 31104,
+          "first_tick": 2848050000,
+          "last_tick": 5699994000,
+          "SRRIP": 28800,
+          "SRRIP+recency": 28800,
+          "SRRIP+oracle tie": 27360,
+          "MIN": 20160
+        },
+        {
+          "case": "mixed-4",
+          "window": 3,
+          "requests": 31104,
+          "first_tick": 5700090000,
+          "last_tick": 8551503000,
+          "SRRIP": 28800,
+          "SRRIP+recency": 28800,
+          "SRRIP+oracle tie": 27360,
+          "MIN": 20160
+        },
+        {
+          "case": "mixed-4",
+          "window": 4,
+          "requests": 31104,
+          "first_tick": 8551599000,
+          "last_tick": 11402725000,
+          "SRRIP": 28800,
+          "SRRIP+recency": 28800,
+          "SRRIP+oracle tie": 27360,
+          "MIN": 20160
+        },
+        {
+          "case": "mixed-4",
+          "window": 5,
+          "requests": 31104,
+          "first_tick": 11402821000,
+          "last_tick": 14253946000,
+          "SRRIP": 28800,
+          "SRRIP+recency": 28800,
+          "SRRIP+oracle tie": 27360,
+          "MIN": 20160
+        }
+      ]
+    },
+    {
+      "case": "mixed-8",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 8,
+      "cache_bytes": 131072,
+      "requests": 155520,
+      "unique_blocks": 576,
+      "sets_accessed": 48,
+      "pc_known": 155520,
+      "top_pcs": [
+        [
+          "0x1000c",
+          155520
+        ]
+      ],
+      "live_tag_misses": 120336,
+      "read_outcome_disagreements": 816,
+      "live_ties": {
+        "1": 33120,
+        "2": 24144,
+        "3": 22128,
+        "4": 18432,
+        "5": 13488,
+        "6": 7296,
+        "7": 1344
+      },
+      "live_tie_fraction": 0.723889555822329,
+      "replay_ties": {
+        "1": 18864,
+        "2": 18864,
+        "3": 18864,
+        "4": 18864,
+        "5": 18048,
+        "6": 17280,
+        "7": 9888
+      },
+      "opportunities": {
+        "better_tie_restricted": 75312,
+        "better_tie_unrestricted": 23088,
+        "same_tie_restricted": 22080,
+        "same_tie_unrestricted": 192
+      },
+      "examples": {
+        "better_tie_unrestricted": {
+          "request": 433,
+          "set": 64,
+          "incoming_block": 2112,
+          "highest_rrpv": 2,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 1,
+              "next_request": 529
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 2,
+              "next_request": 577
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 2,
+              "next_request": 625
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 2,
+              "next_request": 817
+            },
+            {
+              "way": 4,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": 865
+            },
+            {
+              "way": 5,
+              "block": 1344,
+              "rrpv": 2,
+              "next_request": 913
+            },
+            {
+              "way": 6,
+              "block": 1600,
+              "rrpv": 2,
+              "next_request": 961
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 2,
+              "next_request": 1009
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 481,
+          "set": 64,
+          "incoming_block": 2368,
+          "highest_rrpv": 3,
+          "default_way": 2,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 2,
+              "next_request": 529
+            },
+            {
+              "way": 1,
+              "block": 2112,
+              "rrpv": 2,
+              "next_request": 1105
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 3,
+              "next_request": 625
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 3,
+              "next_request": 817
+            },
+            {
+              "way": 4,
+              "block": 1088,
+              "rrpv": 3,
+              "next_request": 865
+            },
+            {
+              "way": 5,
+              "block": 1344,
+              "rrpv": 3,
+              "next_request": 913
+            },
+            {
+              "way": 6,
+              "block": 1600,
+              "rrpv": 3,
+              "next_request": 961
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 3,
+              "next_request": 1009
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 817,
+          "set": 64,
+          "incoming_block": 832,
+          "highest_rrpv": 3,
+          "default_way": 7,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 1,
+              "next_request": 1297
+            },
+            {
+              "way": 1,
+              "block": 2112,
+              "rrpv": 2,
+              "next_request": 1105
+            },
+            {
+              "way": 2,
+              "block": 2368,
+              "rrpv": 2,
+              "next_request": 1153
+            },
+            {
+              "way": 3,
+              "block": 320,
+              "rrpv": 1,
+              "next_request": 1057
+            },
+            {
+              "way": 4,
+              "block": 576,
+              "rrpv": 2,
+              "next_request": 1393
+            },
+            {
+              "way": 5,
+              "block": 2624,
+              "rrpv": 2,
+              "next_request": 1201
+            },
+            {
+              "way": 6,
+              "block": 2880,
+              "rrpv": 2,
+              "next_request": 1249
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 3,
+              "next_request": 1009
+            }
+          ]
+        },
+        "same_tie_unrestricted": {
+          "request": 155185,
+          "set": 64,
+          "incoming_block": 1600,
+          "highest_rrpv": 3,
+          "default_way": 4,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 1344,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 3,
+              "block": 320,
+              "rrpv": 1,
+              "next_request": 155281
+            },
+            {
+              "way": 4,
+              "block": 576,
+              "rrpv": 3,
+              "next_request": null
+            },
+            {
+              "way": 5,
+              "block": 2624,
+              "rrpv": 3,
+              "next_request": 155425
+            },
+            {
+              "way": 6,
+              "block": 2880,
+              "rrpv": 3,
+              "next_request": 155473
+            },
+            {
+              "way": 7,
+              "block": 832,
+              "rrpv": 3,
+              "next_request": null
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 121056,
+        "SRRIP+recency": 122688,
+        "SRRIP+oracle tie": 75936,
+        "MIN": 49248
+      },
+      "oracle_gap_closed": 0.6283422459893048,
+      "stats": {
+        "simTicks": 12965626000,
+        "hostSeconds": 13.61,
+        "simInsts": 466565,
+        "system.cpu.numCycles": 12965627,
+        "system.l2cache.demandMisses::total": 120339,
+        "system.l2cache.replacements": 119952
+      },
+      "windows": [
+        {
+          "case": "mixed-8",
+          "window": 1,
+          "requests": 31104,
+          "first_tick": 118000,
+          "last_tick": 2597930000,
+          "SRRIP": 24288,
+          "SRRIP+recency": 24576,
+          "SRRIP+oracle tie": 15360,
+          "MIN": 10080
+        },
+        {
+          "case": "mixed-8",
+          "window": 2,
+          "requests": 31104,
+          "first_tick": 2598026000,
+          "last_tick": 5185571000,
+          "SRRIP": 24192,
+          "SRRIP+recency": 24528,
+          "SRRIP+oracle tie": 15120,
+          "MIN": 9792
+        },
+        {
+          "case": "mixed-8",
+          "window": 3,
+          "requests": 31104,
+          "first_tick": 5185667000,
+          "last_tick": 7780760000,
+          "SRRIP": 24192,
+          "SRRIP+recency": 24528,
+          "SRRIP+oracle tie": 15168,
+          "MIN": 9792
+        },
+        {
+          "case": "mixed-8",
+          "window": 4,
+          "requests": 31104,
+          "first_tick": 7780856000,
+          "last_tick": 10372704000,
+          "SRRIP": 24192,
+          "SRRIP+recency": 24528,
+          "SRRIP+oracle tie": 15168,
+          "MIN": 9792
+        },
+        {
+          "case": "mixed-8",
+          "window": 5,
+          "requests": 31104,
+          "first_tick": 10372800000,
+          "last_tick": 12965525000,
+          "SRRIP": 24192,
+          "SRRIP+recency": 24528,
+          "SRRIP+oracle tie": 15120,
+          "MIN": 9792
+        }
+      ]
+    },
+    {
+      "case": "npb-is-8",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 8,
+      "cache_bytes": 131072,
+      "requests": 503680,
+      "unique_blocks": 8696,
+      "sets_accessed": 256,
+      "pc_known": 503680,
+      "top_pcs": [
+        [
+          "0x10d5e",
+          327156
+        ],
+        [
+          "0x10d48",
+          45102
+        ],
+        [
+          "0x10cf8",
+          45045
+        ],
+        [
+          "0x10d8c",
+          45029
+        ],
+        [
+          "0x10d52",
+          19789
+        ]
+      ],
+      "live_tag_misses": 199205,
+      "read_outcome_disagreements": 4388,
+      "live_ties": {
+        "1": 59691,
+        "2": 51719,
+        "3": 38461,
+        "4": 25016,
+        "5": 14359,
+        "6": 7190,
+        "7": 2483,
+        "8": 829
+      },
+      "live_tie_fraction": 0.7011684722750666,
+      "replay_ties": {
+        "1": 39656,
+        "2": 37575,
+        "3": 32885,
+        "4": 26573,
+        "5": 20448,
+        "6": 15489,
+        "7": 12284,
+        "8": 9995
+      },
+      "opportunities": {
+        "better_tie_restricted": 70220,
+        "better_tie_unrestricted": 56070,
+        "same_tie_restricted": 47868,
+        "same_tie_unrestricted": 20747
+      },
+      "examples": {
+        "same_tie_unrestricted": {
+          "request": 1588,
+          "set": 2,
+          "incoming_block": 12290,
+          "highest_rrpv": 2,
+          "default_way": 2,
+          "ways": [
+            {
+              "way": 0,
+              "block": 2,
+              "rrpv": 1,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 6658,
+              "rrpv": 1,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 15618,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 3,
+              "block": 11010,
+              "rrpv": 2,
+              "next_request": 4442
+            },
+            {
+              "way": 4,
+              "block": 11266,
+              "rrpv": 2,
+              "next_request": 4698
+            },
+            {
+              "way": 5,
+              "block": 11522,
+              "rrpv": 2,
+              "next_request": 4955
+            },
+            {
+              "way": 6,
+              "block": 11778,
+              "rrpv": 2,
+              "next_request": 5214
+            },
+            {
+              "way": 7,
+              "block": 12034,
+              "rrpv": 2,
+              "next_request": 5472
+            }
+          ]
+        },
+        "better_tie_unrestricted": {
+          "request": 1594,
+          "set": 8,
+          "incoming_block": 12296,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 6664,
+              "rrpv": 2,
+              "next_request": 503617
+            },
+            {
+              "way": 1,
+              "block": 8,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 15624,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 3,
+              "block": 11016,
+              "rrpv": 2,
+              "next_request": 4448
+            },
+            {
+              "way": 4,
+              "block": 11272,
+              "rrpv": 2,
+              "next_request": 4704
+            },
+            {
+              "way": 5,
+              "block": 11528,
+              "rrpv": 2,
+              "next_request": 4961
+            },
+            {
+              "way": 6,
+              "block": 11784,
+              "rrpv": 2,
+              "next_request": 5220
+            },
+            {
+              "way": 7,
+              "block": 12040,
+              "rrpv": 2,
+              "next_request": 5478
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 1844,
+          "set": 2,
+          "incoming_block": 12546,
+          "highest_rrpv": 3,
+          "default_way": 3,
+          "ways": [
+            {
+              "way": 0,
+              "block": 2,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 6658,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 12290,
+              "rrpv": 2,
+              "next_request": 5730
+            },
+            {
+              "way": 3,
+              "block": 11010,
+              "rrpv": 3,
+              "next_request": 4442
+            },
+            {
+              "way": 4,
+              "block": 11266,
+              "rrpv": 3,
+              "next_request": 4698
+            },
+            {
+              "way": 5,
+              "block": 11522,
+              "rrpv": 3,
+              "next_request": 4955
+            },
+            {
+              "way": 6,
+              "block": 11778,
+              "rrpv": 3,
+              "next_request": 5214
+            },
+            {
+              "way": 7,
+              "block": 12034,
+              "rrpv": 3,
+              "next_request": 5472
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 2001,
+          "set": 159,
+          "incoming_block": 12703,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 15519,
+              "rrpv": 2,
+              "next_request": 503597
+            },
+            {
+              "way": 1,
+              "block": 6559,
+              "rrpv": 1,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 11167,
+              "rrpv": 2,
+              "next_request": 4599
+            },
+            {
+              "way": 3,
+              "block": 11423,
+              "rrpv": 2,
+              "next_request": 4855
+            },
+            {
+              "way": 4,
+              "block": 11679,
+              "rrpv": 2,
+              "next_request": 5113
+            },
+            {
+              "way": 5,
+              "block": 11935,
+              "rrpv": 2,
+              "next_request": 5371
+            },
+            {
+              "way": 6,
+              "block": 12191,
+              "rrpv": 2,
+              "next_request": 5630
+            },
+            {
+              "way": 7,
+              "block": 12447,
+              "rrpv": 2,
+              "next_request": 5888
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 196953,
+        "SRRIP+recency": 198292,
+        "SRRIP+oracle tie": 193655,
+        "MIN": 151990
+      },
+      "oracle_gap_closed": 0.0733491982296555,
+      "stats": {
+        "simTicks": 34418433000,
+        "hostSeconds": 85.34,
+        "simInsts": 30561522,
+        "system.cpu.numCycles": 34418434,
+        "system.l2cache.demandMisses::total": 199896,
+        "system.l2cache.replacements": 199748
+      },
+      "windows": [
+        {
+          "case": "npb-is-8",
+          "window": 1,
+          "requests": 100736,
+          "first_tick": 216000,
+          "last_tick": 19080016000,
+          "SRRIP": 42474,
+          "SRRIP+recency": 42702,
+          "SRRIP+oracle tie": 41882,
+          "MIN": 32528
+        },
+        {
+          "case": "npb-is-8",
+          "window": 2,
+          "requests": 100736,
+          "first_tick": 19080093000,
+          "last_tick": 22600070000,
+          "SRRIP": 35655,
+          "SRRIP+recency": 35838,
+          "SRRIP+oracle tie": 35056,
+          "MIN": 27906
+        },
+        {
+          "case": "npb-is-8",
+          "window": 3,
+          "requests": 100736,
+          "first_tick": 22600081000,
+          "last_tick": 26125649000,
+          "SRRIP": 35696,
+          "SRRIP+recency": 35914,
+          "SRRIP+oracle tie": 35081,
+          "MIN": 28296
+        },
+        {
+          "case": "npb-is-8",
+          "window": 4,
+          "requests": 100736,
+          "first_tick": 26125655000,
+          "last_tick": 30070555000,
+          "SRRIP": 38431,
+          "SRRIP+recency": 38821,
+          "SRRIP+oracle tie": 37592,
+          "MIN": 29463
+        },
+        {
+          "case": "npb-is-8",
+          "window": 5,
+          "requests": 100736,
+          "first_tick": 30070873000,
+          "last_tick": 34418320000,
+          "SRRIP": 44697,
+          "SRRIP+recency": 45017,
+          "SRRIP+oracle tie": 44044,
+          "MIN": 33797
+        }
+      ]
+    },
+    {
+      "case": "stable-4",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 4,
+      "cache_bytes": 65536,
+      "requests": 138240,
+      "unique_blocks": 576,
+      "sets_accessed": 48,
+      "pc_known": 138240,
+      "top_pcs": [
+        [
+          "0x1000c",
+          138240
+        ]
+      ],
+      "live_tag_misses": 92256,
+      "read_outcome_disagreements": 45984,
+      "live_ties": {
+        "1": 23040,
+        "2": 28800,
+        "3": 17232,
+        "4": 22992
+      },
+      "live_tie_fraction": 0.7497393117831074,
+      "replay_ties": {
+        "1": 34512,
+        "2": 34512,
+        "3": 34512,
+        "4": 34512
+      },
+      "opportunities": {
+        "better_tie_restricted": 34512,
+        "better_tie_unrestricted": 57312,
+        "same_tie_restricted": 22992,
+        "same_tie_unrestricted": 23232
+      },
+      "examples": {
+        "better_tie_unrestricted": {
+          "request": 193,
+          "set": 64,
+          "incoming_block": 1088,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 2,
+              "next_request": 289
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 2,
+              "next_request": 337
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 2,
+              "next_request": 385
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 2,
+              "next_request": 433
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 241,
+          "set": 64,
+          "incoming_block": 1344,
+          "highest_rrpv": 3,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": 1345
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 3,
+              "next_request": 337
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 3,
+              "next_request": 385
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 3,
+              "next_request": 433
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 337,
+          "set": 64,
+          "incoming_block": 320,
+          "highest_rrpv": 3,
+          "default_way": 3,
+          "ways": [
+            {
+              "way": 0,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": 1345
+            },
+            {
+              "way": 1,
+              "block": 1344,
+              "rrpv": 2,
+              "next_request": 1393
+            },
+            {
+              "way": 2,
+              "block": 64,
+              "rrpv": 2,
+              "next_request": 577
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 3,
+              "next_request": 433
+            }
+          ]
+        },
+        "same_tie_unrestricted": {
+          "request": 433,
+          "set": 64,
+          "incoming_block": 832,
+          "highest_rrpv": 3,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 576,
+              "rrpv": 2,
+              "next_request": 673
+            },
+            {
+              "way": 1,
+              "block": 1344,
+              "rrpv": 3,
+              "next_request": 1393
+            },
+            {
+              "way": 2,
+              "block": 64,
+              "rrpv": 3,
+              "next_request": 577
+            },
+            {
+              "way": 3,
+              "block": 320,
+              "rrpv": 3,
+              "next_request": 625
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 138240,
+        "SRRIP+recency": 138240,
+        "SRRIP+oracle tie": 92256,
+        "MIN": 69264
+      },
+      "oracle_gap_closed": 0.6666666666666666,
+      "stats": {
+        "simTicks": 10471178000,
+        "hostSeconds": 11.0,
+        "simInsts": 414725,
+        "system.cpu.numCycles": 10471179,
+        "system.l2cache.demandMisses::total": 92259,
+        "system.l2cache.replacements": 92064
+      },
+      "windows": [
+        {
+          "case": "stable-4",
+          "window": 1,
+          "requests": 27648,
+          "first_tick": 118000,
+          "last_tick": 2099418000,
+          "SRRIP": 27648,
+          "SRRIP+recency": 27648,
+          "SRRIP+oracle tie": 18528,
+          "MIN": 13968
+        },
+        {
+          "case": "stable-4",
+          "window": 2,
+          "requests": 27648,
+          "first_tick": 2099514000,
+          "last_tick": 4192465000,
+          "SRRIP": 27648,
+          "SRRIP+recency": 27648,
+          "SRRIP+oracle tie": 18432,
+          "MIN": 13824
+        },
+        {
+          "case": "stable-4",
+          "window": 3,
+          "requests": 27648,
+          "first_tick": 4192561000,
+          "last_tick": 6285210000,
+          "SRRIP": 27648,
+          "SRRIP+recency": 27648,
+          "SRRIP+oracle tie": 18432,
+          "MIN": 13824
+        },
+        {
+          "case": "stable-4",
+          "window": 4,
+          "requests": 27648,
+          "first_tick": 6285306000,
+          "last_tick": 8378464000,
+          "SRRIP": 27648,
+          "SRRIP+recency": 27648,
+          "SRRIP+oracle tie": 18432,
+          "MIN": 13824
+        },
+        {
+          "case": "stable-4",
+          "window": 5,
+          "requests": 27648,
+          "first_tick": 8378560000,
+          "last_tick": 10471077000,
+          "SRRIP": 27648,
+          "SRRIP+recency": 27648,
+          "SRRIP+oracle tie": 18432,
+          "MIN": 13824
+        }
+      ]
+    },
+    {
+      "case": "stable-8",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 8,
+      "cache_bytes": 131072,
+      "requests": 138240,
+      "unique_blocks": 576,
+      "sets_accessed": 48,
+      "pc_known": 138240,
+      "top_pcs": [
+        [
+          "0x1000c",
+          138240
+        ]
+      ],
+      "live_tag_misses": 46272,
+      "read_outcome_disagreements": 0,
+      "live_ties": {
+        "1": 11472,
+        "2": 11472,
+        "3": 11472,
+        "4": 11472
+      },
+      "live_tie_fraction": 0.75,
+      "replay_ties": {
+        "1": 11472,
+        "2": 11472,
+        "3": 11472,
+        "4": 11472
+      },
+      "opportunities": {
+        "better_tie_restricted": 22848,
+        "better_tie_unrestricted": 11424,
+        "same_tie_restricted": 11424,
+        "same_tie_unrestricted": 192
+      },
+      "examples": {
+        "better_tie_unrestricted": {
+          "request": 769,
+          "set": 64,
+          "incoming_block": 2112,
+          "highest_rrpv": 2,
+          "default_way": 4,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 0,
+              "next_request": 865
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 0,
+              "next_request": 913
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 0,
+              "next_request": 961
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 0,
+              "next_request": 1009
+            },
+            {
+              "way": 4,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": 1345
+            },
+            {
+              "way": 5,
+              "block": 1344,
+              "rrpv": 2,
+              "next_request": 1393
+            },
+            {
+              "way": 6,
+              "block": 1600,
+              "rrpv": 2,
+              "next_request": 1633
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 2,
+              "next_request": 1681
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 817,
+          "set": 64,
+          "incoming_block": 2368,
+          "highest_rrpv": 3,
+          "default_way": 5,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 1,
+              "next_request": 865
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 1,
+              "next_request": 913
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 1,
+              "next_request": 961
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 1,
+              "next_request": 1009
+            },
+            {
+              "way": 4,
+              "block": 2112,
+              "rrpv": 2,
+              "next_request": 1921
+            },
+            {
+              "way": 5,
+              "block": 1344,
+              "rrpv": 3,
+              "next_request": 1393
+            },
+            {
+              "way": 6,
+              "block": 1600,
+              "rrpv": 3,
+              "next_request": 1633
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 3,
+              "next_request": 1681
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 1105,
+          "set": 64,
+          "incoming_block": 2880,
+          "highest_rrpv": 3,
+          "default_way": 7,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 0,
+              "next_request": 1153
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 0,
+              "next_request": 1201
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 0,
+              "next_request": 1249
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 0,
+              "next_request": 1297
+            },
+            {
+              "way": 4,
+              "block": 2112,
+              "rrpv": 2,
+              "next_request": 1921
+            },
+            {
+              "way": 5,
+              "block": 2368,
+              "rrpv": 2,
+              "next_request": 1969
+            },
+            {
+              "way": 6,
+              "block": 2624,
+              "rrpv": 2,
+              "next_request": 2209
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 3,
+              "next_request": 1681
+            }
+          ]
+        },
+        "same_tie_unrestricted": {
+          "request": 137857,
+          "set": 64,
+          "incoming_block": 2112,
+          "highest_rrpv": 2,
+          "default_way": 4,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 0,
+              "next_request": 137953
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 0,
+              "next_request": 138001
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 0,
+              "next_request": 138049
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 0,
+              "next_request": 138097
+            },
+            {
+              "way": 4,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 5,
+              "block": 1344,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 6,
+              "block": 1600,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 2,
+              "next_request": null
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 46272,
+        "SRRIP+recency": 46272,
+        "SRRIP+oracle tie": 46272,
+        "MIN": 26688
+      },
+      "oracle_gap_closed": 0.0,
+      "stats": {
+        "simTicks": 7114920000,
+        "hostSeconds": 8.06,
+        "simInsts": 414725,
+        "system.cpu.numCycles": 7114921,
+        "system.l2cache.demandMisses::total": 46275,
+        "system.l2cache.replacements": 45888
+      },
+      "windows": [
+        {
+          "case": "stable-8",
+          "window": 1,
+          "requests": 27648,
+          "first_tick": 118000,
+          "last_tick": 1433993000,
+          "SRRIP": 9408,
+          "SRRIP+recency": 9408,
+          "SRRIP+oracle tie": 9408,
+          "MIN": 5568
+        },
+        {
+          "case": "stable-8",
+          "window": 2,
+          "requests": 27648,
+          "first_tick": 1434089000,
+          "last_tick": 2853998000,
+          "SRRIP": 9216,
+          "SRRIP+recency": 9216,
+          "SRRIP+oracle tie": 9216,
+          "MIN": 5280
+        },
+        {
+          "case": "stable-8",
+          "window": 3,
+          "requests": 27648,
+          "first_tick": 2854094000,
+          "last_tick": 4274580000,
+          "SRRIP": 9216,
+          "SRRIP+recency": 9216,
+          "SRRIP+oracle tie": 9216,
+          "MIN": 5280
+        },
+        {
+          "case": "stable-8",
+          "window": 4,
+          "requests": 27648,
+          "first_tick": 4274676000,
+          "last_tick": 5694237000,
+          "SRRIP": 9216,
+          "SRRIP+recency": 9216,
+          "SRRIP+oracle tie": 9216,
+          "MIN": 5232
+        },
+        {
+          "case": "stable-8",
+          "window": 5,
+          "requests": 27648,
+          "first_tick": 5694333000,
+          "last_tick": 7114819000,
+          "SRRIP": 9216,
+          "SRRIP+recency": 9216,
+          "SRRIP+oracle tie": 9216,
+          "MIN": 5328
+        }
+      ]
+    }
+  ]
+}

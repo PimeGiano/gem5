@@ -1,0 +1,107 @@
+"""Audit stable-4's timed victim choices using a detailed gem5 trace prefix.
+
+Recorded fills determine placements in both shadows. Compare victim tuples
+before each placement with and without promoting a matching CleanEvict.
+This diagnostic is limited to the read-only, inclusive microbenchmark.
+"""
+
+import argparse
+import gzip
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+from replay import LAB, VICTIM_RE, load_geometry
+
+ACCESS = re.compile(r"system\.l2cache: access for (\w+) \[([0-9a-f]+):[0-9a-f]+\]")
+FILL = re.compile(
+    r"system\.l2cache: Block addr (0x[0-9a-f]+|0) \(ns\) moving from  to "
+    r".*valid: 1 \| set: (0x[0-9a-f]+|0) way: (0x[0-9a-f]+|0)$"
+)
+
+
+def audit(path, geometry):
+    block_size, sets, ways, _ = load_geometry(geometry)
+    resident = [[None] * ways for _ in range(sets)]
+    shadow = [[[0] * ways for _ in range(sets)] for _ in range(2)]
+    counts = Counter()
+    first_difference = None
+    with gzip.open(path, "rt") as trace:
+        for line in trace:
+            access = ACCESS.search(line)
+            if access:
+                command, address = access.groups()
+                block = int(address, 16) // block_size
+                set_id = block % sets
+                if block in resident[set_id]:
+                    way = resident[set_id].index(block)
+                    shadow[0][set_id][way] = max(0, shadow[0][set_id][way] - 1)
+                    if command != "CleanEvict":
+                        shadow[1][set_id][way] = max(0, shadow[1][set_id][way] - 1)
+                    else:
+                        counts["clean_evict_tag_hits"] += 1
+
+            victim = VICTIM_RE.match(line)
+            if victim:
+                set_id, way, highest, tied = map(int, victim.groups())
+                if None in resident[set_id]:
+                    raise ValueError(f"Victim logged for a non-full shadow set: {line}")
+                counts["full_set_victim_samples"] += 1
+                observed = (way, highest, tied)
+                for index, label in enumerate(("with_clean_touch", "without_clean_touch")):
+                    scores = shadow[index][set_id]
+                    maximum = max(scores)
+                    prediction = (scores.index(maximum), maximum, scores.count(maximum))
+                    if prediction != observed:
+                        counts[f"{label}_tuple_mismatches"] += 1
+                        if index == 1 and first_difference is None:
+                            first_difference = {
+                                "event": line.strip(),
+                                "ways_block_addresses": [
+                                    hex(block * block_size) for block in resident[set_id]
+                                ],
+                                "rrpv_with_clean_touch": shadow[0][set_id].copy(),
+                                "rrpv_without_clean_touch": scores.copy(),
+                                "without_clean_touch_way": prediction[0],
+                            }
+
+            fill = FILL.search(line)
+            if fill:
+                address, set_id, way = (int(value, 0) for value in fill.groups())
+                block = address // block_size
+                if set_id != block % sets:
+                    raise ValueError(f"Wrong observed set for fill: {line}")
+                for scores_by_set in shadow:
+                    scores = scores_by_set[set_id]
+                    if resident[set_id][way] is not None:
+                        delta = 3 - max(scores)
+                        for candidate in range(ways):
+                            scores[candidate] += delta
+                    scores[way] = 2
+                resident[set_id][way] = block
+                counts["fills"] += 1
+
+    if not counts["full_set_victim_samples"] or first_difference is None:
+        raise ValueError("The log did not include the full-set/CleanEvict evidence.")
+    fields = (
+        "fills", "clean_evict_tag_hits", "full_set_victim_samples",
+        "with_clean_touch_tuple_mismatches", "without_clean_touch_tuple_mismatches",
+    )
+    return {**{field: counts[field] for field in fields}, "first_difference": first_difference}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    default = LAB / "diagnostics/stable-4/cache.log.gz"
+    parser.add_argument("--log", type=Path, default=default)
+    parser.add_argument("--out", type=Path, default=LAB / "results/stable-4-audit.json")
+    args = parser.parse_args()
+    result = audit(args.log, args.log.with_name("config.ini"))
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

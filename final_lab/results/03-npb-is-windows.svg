@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="425" viewBox="0 0 900 425" role="img">
+<title>How much of the SRRIP–MIN gap do ties explain?</title>
+<rect x="0.00" y="0.00" width="900.00" height="425.00" fill="#ffffff"/>
+<text x="30.00" y="40.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700">How much of the SRRIP–MIN gap do ties explain?</text>
+<text x="30.00" y="65.00" fill="#506472" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">NPB IS | five equal request-count windows | continuous cache state</text>
+<line x1="91.00" y1="323.00" x2="820.00" y2="323.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="79.00" y="327.00" fill="#506472" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">0%</text>
+<line x1="91.00" y1="268.00" x2="820.00" y2="268.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="79.00" y="272.00" fill="#506472" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">3%</text>
+<line x1="91.00" y1="213.00" x2="820.00" y2="213.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="79.00" y="217.00" fill="#506472" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">6%</text>
+<line x1="91.00" y1="158.00" x2="820.00" y2="158.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="79.00" y="162.00" fill="#506472" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">9%</text>
+<line x1="91.00" y1="103.00" x2="820.00" y2="103.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="79.00" y="107.00" fill="#506472" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">12%</text>
+<text x="163.90" y="345.00" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Window 1</text>
+<rect x="135.90" y="213.88" width="56.00" height="109.12" fill="#14796e"/>
+<text x="163.90" y="203.88" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">6.0%</text>
+<text x="163.90" y="367.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">592 fewer misses</text>
+<text x="309.70" y="345.00" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Window 2</text>
+<rect x="281.70" y="181.28" width="56.00" height="141.72" fill="#14796e"/>
+<text x="309.70" y="171.28" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">7.7%</text>
+<text x="309.70" y="367.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">599 fewer misses</text>
+<text x="455.50" y="345.00" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Window 3</text>
+<rect x="427.50" y="170.64" width="56.00" height="152.36" fill="#14796e"/>
+<text x="455.50" y="160.64" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">8.3%</text>
+<text x="455.50" y="367.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">615 fewer misses</text>
+<text x="601.30" y="345.00" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Window 4</text>
+<rect x="573.30" y="151.48" width="56.00" height="171.52" fill="#14796e"/>
+<text x="601.30" y="141.48" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">9.4%</text>
+<text x="601.30" y="367.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">839 fewer misses</text>
+<text x="747.10" y="345.00" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Window 5</text>
+<rect x="719.10" y="213.17" width="56.00" height="109.83" fill="#14796e"/>
+<text x="747.10" y="203.17" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">6.0%</text>
+<text x="747.10" y="367.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">653 fewer misses</text>
+<text x="91.00" y="404.00" fill="#506472" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">Gap recovered = (SRRIP − oracle tie) / (SRRIP − MIN)</text>
+</svg>

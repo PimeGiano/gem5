@@ -1,0 +1,29 @@
+{
+  "fills": 2219,
+  "clean_evict_tag_hits": 1632,
+  "full_set_victim_samples": 2024,
+  "with_clean_touch_tuple_mismatches": 0,
+  "without_clean_touch_tuple_mismatches": 1256,
+  "first_difference": {
+    "event": "19311000: system.l2cache.replacement_policy: FinalLabVictim set=64 way=2 rrpv=2 ties=2",
+    "ways_block_addresses": [
+      "0x1000",
+      "0x5000",
+      "0x9000",
+      "0xd000"
+    ],
+    "rrpv_with_clean_touch": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "rrpv_without_clean_touch": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "without_clean_touch_way": 0
+  }
+}
