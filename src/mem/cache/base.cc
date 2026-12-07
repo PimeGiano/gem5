@@ -58,6 +58,7 @@
 #include "mem/cache/mshr_queue.hh"
 #include "mem/cache/prefetch/base.hh"
 #include "mem/cache/queue_entry.hh"
+#include "mem/cache/replacement_policies/reuse_tie_rrip.hh"
 #include "mem/cache/tags/compressed_tags.hh"
 #include "mem/cache/tags/partitioning_policies/partition_manager.hh"
 #include "mem/cache/tags/super_blk.hh"
@@ -1297,13 +1298,20 @@ BaseCache::access(PacketPtr pkt, CacheBlk *&blk, Cycles &lat,
                 "Should never see a write in a read-only cache %s\n",
                 name());
 
+    const bool data_read = replacement_policy::ReuseTieRRIP::isDemandDataRead(pkt);
+    if (data_read) {
+        const auto &params = static_cast<const BaseCacheParams &>(this->params());
+        auto *policy = dynamic_cast<replacement_policy::ReuseTieRRIP *>(
+            params.replacement_policy);
+        if (policy)
+            policy->observeRead(pkt);
+    }
+
     // Access block in the tags
     Cycles tag_latency(0);
     blk = tags->accessBlock(pkt, tag_latency);
 
-    if (debug::CacheRepl && pkt->isDemand() && pkt->isRead() &&
-        !pkt->isWrite() && !pkt->req->isInstFetch() &&
-        !pkt->req->isUncacheable()) {
+    if (debug::CacheRepl && data_read) {
         const bool has_pc = pkt->req->hasPC();
         DPRINTF(CacheRepl, "FinalLabRead block=%#llx pc=%#llx has_pc=%u "
                 "tag_hit=%u\n", pkt->getBlockAddr(blkSize),

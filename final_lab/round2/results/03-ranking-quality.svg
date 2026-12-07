@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="719" viewBox="0 0 970 719" role="img">
+<title>After a change, which victim returns first?</title>
+<rect x="0.00" y="0.00" width="970.00" height="719.00" fill="#ffffff"/>
+<text x="30.00" y="40.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700">After a change, which victim returns first?</text>
+<text x="30.00" y="65.00" fill="#506472" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Prediction mode | changed choices only | lookahead within that run&#x27;s trace</text>
+<line x1="177.00" y1="91.00" x2="177.00" y2="619.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="177.00" y="639.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">0%</text>
+<line x1="347.00" y1="91.00" x2="347.00" y2="619.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="347.00" y="639.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">25%</text>
+<line x1="517.00" y1="91.00" x2="517.00" y2="619.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="517.00" y="639.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">50%</text>
+<line x1="687.00" y1="91.00" x2="687.00" y2="619.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="687.00" y="639.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">75%</text>
+<line x1="857.00" y1="91.00" x2="857.00" y2="619.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="857.00" y="639.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">100%</text>
+<text x="165.00" y="128.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Stable 4-way</text>
+<rect x="177.00" y="113.00" width="651.95" height="22.00" fill="#18796c"/>
+<text x="502.97" y="128.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">95.9%</text>
+<rect x="828.95" y="113.00" width="26.61" height="22.00" fill="#c5684f"/>
+<rect x="855.56" y="113.00" width="1.44" height="22.00" fill="#aebac6"/>
+<text x="864.00" y="128.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">48,480</text>
+<text x="165.00" y="171.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Stable 8-way</text>
+<rect x="177.00" y="156.00" width="655.95" height="22.00" fill="#18796c"/>
+<text x="504.98" y="171.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">96.5%</text>
+<rect x="832.95" y="156.00" width="18.53" height="22.00" fill="#c5684f"/>
+<rect x="851.48" y="156.00" width="5.52" height="22.00" fill="#aebac6"/>
+<text x="864.00" y="171.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">17,250</text>
+<text x="165.00" y="214.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Mixed 4-way</text>
+<rect x="177.00" y="199.00" width="541.42" height="22.00" fill="#18796c"/>
+<text x="447.71" y="214.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">79.6%</text>
+<rect x="718.42" y="199.00" width="137.79" height="22.00" fill="#c5684f"/>
+<text x="787.31" y="214.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">20.3%</text>
+<rect x="856.21" y="199.00" width="0.79" height="22.00" fill="#aebac6"/>
+<text x="864.00" y="214.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">53,470</text>
+<text x="165.00" y="257.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Mixed 8-way</text>
+<rect x="177.00" y="242.00" width="599.11" height="22.00" fill="#18796c"/>
+<text x="476.56" y="257.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">88.1%</text>
+<rect x="776.11" y="242.00" width="79.64" height="22.00" fill="#c5684f"/>
+<text x="815.93" y="257.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">11.7%</text>
+<rect x="855.75" y="242.00" width="1.25" height="22.00" fill="#aebac6"/>
+<text x="864.00" y="257.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">48,035</text>
+<text x="165.00" y="300.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">NPB IS</text>
+<rect x="177.00" y="285.00" width="675.30" height="22.00" fill="#18796c"/>
+<text x="514.65" y="300.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">99.3%</text>
+<rect x="852.30" y="285.00" width="4.70" height="22.00" fill="#c5684f"/>
+<rect x="857.00" y="285.00" width="0.00" height="22.00" fill="#aebac6"/>
+<text x="864.00" y="300.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">22,710</text>
+<text x="165.00" y="343.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">STREAM</text>
+<rect x="177.00" y="328.00" width="0.00" height="22.00" fill="#18796c"/>
+<rect x="177.00" y="328.00" width="0.00" height="22.00" fill="#c5684f"/>
+<rect x="177.00" y="328.00" width="0.00" height="22.00" fill="#aebac6"/>
+<text x="864.00" y="343.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">0</text>
+<text x="165.00" y="386.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Embench UD</text>
+<rect x="177.00" y="371.00" width="0.00" height="22.00" fill="#18796c"/>
+<rect x="177.00" y="371.00" width="0.00" height="22.00" fill="#c5684f"/>
+<rect x="177.00" y="371.00" width="0.00" height="22.00" fill="#aebac6"/>
+<text x="864.00" y="386.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">0</text>
+<text x="165.00" y="429.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">PR / Email</text>
+<rect x="177.00" y="414.00" width="660.28" height="22.00" fill="#18796c"/>
+<text x="507.14" y="429.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">97.1%</text>
+<rect x="837.28" y="414.00" width="0.00" height="22.00" fill="#c5684f"/>
+<rect x="837.28" y="414.00" width="19.72" height="22.00" fill="#aebac6"/>
+<text x="864.00" y="429.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">1,276</text>
+<text x="165.00" y="472.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">PR / Gnutella</text>
+<rect x="177.00" y="457.00" width="604.09" height="22.00" fill="#18796c"/>
+<text x="479.04" y="472.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">88.8%</text>
+<rect x="781.09" y="457.00" width="8.62" height="22.00" fill="#c5684f"/>
+<rect x="789.71" y="457.00" width="67.29" height="22.00" fill="#aebac6"/>
+<text x="823.35" y="472.00" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">9.9%</text>
+<text x="864.00" y="472.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">6,942</text>
+<text x="165.00" y="515.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">BFS / Gnutella</text>
+<rect x="177.00" y="500.00" width="465.07" height="22.00" fill="#18796c"/>
+<text x="409.54" y="515.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">68.4%</text>
+<rect x="642.07" y="500.00" width="142.07" height="22.00" fill="#c5684f"/>
+<text x="713.11" y="515.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">20.9%</text>
+<rect x="784.14" y="500.00" width="72.86" height="22.00" fill="#aebac6"/>
+<text x="820.57" y="515.00" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">10.7%</text>
+<text x="864.00" y="515.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">560</text>
+<text x="165.00" y="558.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">CC / Gnutella</text>
+<rect x="177.00" y="543.00" width="241.08" height="22.00" fill="#18796c"/>
+<text x="297.54" y="558.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">35.5%</text>
+<rect x="418.08" y="543.00" width="255.49" height="22.00" fill="#c5684f"/>
+<text x="545.82" y="558.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">37.6%</text>
+<rect x="673.57" y="543.00" width="183.43" height="22.00" fill="#aebac6"/>
+<text x="765.29" y="558.00" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">27.0%</text>
+<text x="864.00" y="558.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">519</text>
+<text x="165.00" y="601.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Zstandard</text>
+<rect x="177.00" y="586.00" width="269.43" height="22.00" fill="#18796c"/>
+<text x="311.72" y="601.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">39.6%</text>
+<rect x="446.43" y="586.00" width="273.46" height="22.00" fill="#c5684f"/>
+<text x="583.16" y="601.00" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">40.2%</text>
+<rect x="719.90" y="586.00" width="137.10" height="22.00" fill="#aebac6"/>
+<text x="788.45" y="601.00" fill="#142b38" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">20.2%</text>
+<text x="864.00" y="601.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">6,408</text>
+<rect x="40.00" y="674.00" width="12.00" height="12.00" fill="#18796c"/>
+<text x="58.00" y="685.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">Chosen returns later</text>
+<rect x="260.00" y="674.00" width="12.00" height="12.00" fill="#c5684f"/>
+<text x="278.00" y="685.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">Chosen returns earlier</text>
+<rect x="480.00" y="674.00" width="12.00" height="12.00" fill="#aebac6"/>
+<text x="498.00" y="685.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">Unresolved</text>
+</svg>

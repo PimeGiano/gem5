@@ -46,6 +46,8 @@ Source('ship_rp.cc')
 Source('tree_plru_rp.cc')
 Source('weighted_lru_rp.cc')
 Source('nmrulab_rp.cc')
+SimObject('ReuseTieRRIP.py', sim_objects=['ReuseTieRRIPRP'])
+Source('reuse_tie_rrip.cc')
 
 GTest('replaceable_entry.test', 'replaceable_entry.test.cc')
 GTest('tree_plru_rp.test', 'tree_plru_rp.cc', 'tree_plru_rp.test.cc',

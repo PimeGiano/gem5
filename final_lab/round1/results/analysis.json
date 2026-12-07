@@ -1,0 +1,4208 @@
+{
+  "cases": [
+    {
+      "case": "embench-ud-8",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 8,
+      "measurement": "whole-program",
+      "cache_bytes": 131072,
+      "requests": 237,
+      "unique_blocks": 229,
+      "sets_accessed": 183,
+      "sets_with_more_distinct_blocks_than_ways": 0,
+      "max_distinct_blocks_in_a_set": 4,
+      "pc_known": 237,
+      "top_pcs": [
+        [
+          "0x1c1ec",
+          33
+        ],
+        [
+          "0x24c6e",
+          17
+        ],
+        [
+          "0x24c72",
+          11
+        ],
+        [
+          "0x20dd6",
+          8
+        ],
+        [
+          "0x10a3c",
+          7
+        ]
+      ],
+      "live_tag_misses": 229,
+      "read_outcome_disagreements": 0,
+      "live_ties": {},
+      "live_tie_fraction": null,
+      "replay_ties": {},
+      "opportunities": {},
+      "examples": {},
+      "misses": {
+        "SRRIP": 229,
+        "SRRIP+recency": 229,
+        "SRRIP+oracle tie": 229,
+        "MIN": 229
+      },
+      "oracle_gap_closed": null,
+      "stats": {
+        "simTicks": 25542836000,
+        "hostSeconds": 110.37,
+        "simInsts": 46394831,
+        "system.cpu.numCycles": 25542838,
+        "system.l2cache.demandMisses::total": 533,
+        "system.l2cache.replacements": 0
+      },
+      "windows": [
+        {
+          "case": "embench-ud-8",
+          "window": 1,
+          "requests": 47,
+          "first_tick": 121000,
+          "last_tick": 4217000,
+          "SRRIP": 46,
+          "SRRIP+recency": 46,
+          "SRRIP+oracle tie": 46,
+          "MIN": 46,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": null
+        },
+        {
+          "case": "embench-ud-8",
+          "window": 2,
+          "requests": 47,
+          "first_tick": 4218000,
+          "last_tick": 8399000,
+          "SRRIP": 47,
+          "SRRIP+recency": 47,
+          "SRRIP+oracle tie": 47,
+          "MIN": 47,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": null
+        },
+        {
+          "case": "embench-ud-8",
+          "window": 3,
+          "requests": 48,
+          "first_tick": 8474000,
+          "last_tick": 11976000,
+          "SRRIP": 48,
+          "SRRIP+recency": 48,
+          "SRRIP+oracle tie": 48,
+          "MIN": 48,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": null
+        },
+        {
+          "case": "embench-ud-8",
+          "window": 4,
+          "requests": 47,
+          "first_tick": 12108000,
+          "last_tick": 19776000,
+          "SRRIP": 45,
+          "SRRIP+recency": 45,
+          "SRRIP+oracle tie": 45,
+          "MIN": 45,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": null
+        },
+        {
+          "case": "embench-ud-8",
+          "window": 5,
+          "requests": 48,
+          "first_tick": 20073000,
+          "last_tick": 25542532000,
+          "SRRIP": 43,
+          "SRRIP+recency": 43,
+          "SRRIP+oracle tie": 43,
+          "MIN": 43,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": null
+        }
+      ]
+    },
+    {
+      "case": "gapbs-bfs-gnutella-8",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 8,
+      "measurement": "roi",
+      "cache_bytes": 131072,
+      "requests": 13227,
+      "unique_blocks": 3595,
+      "sets_accessed": 256,
+      "sets_with_more_distinct_blocks_than_ways": 256,
+      "max_distinct_blocks_in_a_set": 19,
+      "pc_known": 13227,
+      "top_pcs": [
+        [
+          "0x13700",
+          3760
+        ],
+        [
+          "0x136e8",
+          3223
+        ],
+        [
+          "0x136d0",
+          1967
+        ],
+        [
+          "0x13834",
+          1069
+        ],
+        [
+          "0x13cd0",
+          788
+        ]
+      ],
+      "live_tag_misses": 6358,
+      "read_outcome_disagreements": 459,
+      "live_ties": {
+        "1": 1856,
+        "2": 1501,
+        "3": 1183,
+        "4": 856,
+        "5": 609,
+        "6": 328,
+        "7": 138,
+        "8": 85
+      },
+      "live_tie_fraction": 0.7169005491153142,
+      "replay_ties": {
+        "1": 744,
+        "2": 681,
+        "3": 647,
+        "4": 618,
+        "5": 627,
+        "6": 615,
+        "7": 470,
+        "8": 153
+      },
+      "opportunities": {
+        "better_tie_restricted": 1257,
+        "better_tie_unrestricted": 1194,
+        "same_tie_restricted": 477,
+        "same_tie_unrestricted": 1627
+      },
+      "examples": {
+        "better_tie_unrestricted": {
+          "request": 1696,
+          "set": 253,
+          "incoming_block": 32765,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 27901,
+              "rrpv": 2,
+              "next_request": 2786
+            },
+            {
+              "way": 1,
+              "block": 30205,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 31997,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 3,
+              "block": 28157,
+              "rrpv": 2,
+              "next_request": 3884
+            },
+            {
+              "way": 4,
+              "block": 32253,
+              "rrpv": 2,
+              "next_request": 12446
+            },
+            {
+              "way": 5,
+              "block": 29693,
+              "rrpv": 1,
+              "next_request": 2032
+            },
+            {
+              "way": 6,
+              "block": 28669,
+              "rrpv": 1,
+              "next_request": 11352
+            },
+            {
+              "way": 7,
+              "block": 31741,
+              "rrpv": 2,
+              "next_request": null
+            }
+          ]
+        },
+        "same_tie_unrestricted": {
+          "request": 1906,
+          "set": 21,
+          "incoming_block": 28693,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 29973,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 30229,
+              "rrpv": 2,
+              "next_request": 12259
+            },
+            {
+              "way": 2,
+              "block": 27925,
+              "rrpv": 1,
+              "next_request": 1930
+            },
+            {
+              "way": 3,
+              "block": 32021,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 4,
+              "block": 28181,
+              "rrpv": 1,
+              "next_request": 4000
+            },
+            {
+              "way": 5,
+              "block": 27413,
+              "rrpv": 2,
+              "next_request": 2019
+            },
+            {
+              "way": 6,
+              "block": 33045,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 7,
+              "block": 32789,
+              "rrpv": 2,
+              "next_request": null
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 2410,
+          "set": 192,
+          "incoming_block": 36544,
+          "highest_rrpv": 3,
+          "default_way": 4,
+          "ways": [
+            {
+              "way": 0,
+              "block": 27840,
+              "rrpv": 0,
+              "next_request": 4637
+            },
+            {
+              "way": 1,
+              "block": 30144,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 33728,
+              "rrpv": 2,
+              "next_request": 4576
+            },
+            {
+              "way": 3,
+              "block": 28096,
+              "rrpv": 2,
+              "next_request": 3567
+            },
+            {
+              "way": 4,
+              "block": 32192,
+              "rrpv": 3,
+              "next_request": 11936
+            },
+            {
+              "way": 5,
+              "block": 29888,
+              "rrpv": 3,
+              "next_request": 12112
+            },
+            {
+              "way": 6,
+              "block": 27328,
+              "rrpv": 2,
+              "next_request": 11334
+            },
+            {
+              "way": 7,
+              "block": 32960,
+              "rrpv": 3,
+              "next_request": 11614
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 2856,
+          "set": 192,
+          "incoming_block": 36800,
+          "highest_rrpv": 3,
+          "default_way": 5,
+          "ways": [
+            {
+              "way": 0,
+              "block": 27840,
+              "rrpv": 0,
+              "next_request": 4637
+            },
+            {
+              "way": 1,
+              "block": 30144,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 33728,
+              "rrpv": 2,
+              "next_request": 4576
+            },
+            {
+              "way": 3,
+              "block": 28096,
+              "rrpv": 2,
+              "next_request": 3567
+            },
+            {
+              "way": 4,
+              "block": 36544,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 5,
+              "block": 29888,
+              "rrpv": 3,
+              "next_request": 12112
+            },
+            {
+              "way": 6,
+              "block": 27328,
+              "rrpv": 2,
+              "next_request": 11334
+            },
+            {
+              "way": 7,
+              "block": 32960,
+              "rrpv": 3,
+              "next_request": 11614
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 6603,
+        "SRRIP+recency": 6628,
+        "SRRIP+oracle tie": 4691,
+        "MIN": 4301
+      },
+      "oracle_gap_closed": 0.8305821025195482,
+      "stats": {
+        "simTicks": 926223000,
+        "hostSeconds": 4.88,
+        "simInsts": 844434,
+        "system.cpu.numCycles": 926223,
+        "system.l2cache.demandMisses::total": 6484,
+        "system.l2cache.replacements": 6556
+      },
+      "windows": [
+        {
+          "case": "gapbs-bfs-gnutella-8",
+          "window": 1,
+          "requests": 2645,
+          "first_tick": 12738673000,
+          "last_tick": 12928487000,
+          "SRRIP": 1981,
+          "SRRIP+recency": 1981,
+          "SRRIP+oracle tie": 1977,
+          "MIN": 1977,
+          "oracle_saved_misses": 4,
+          "oracle_saved_per_1000_reads": 1.5122873345935728,
+          "oracle_gap_closed": 1.0
+        },
+        {
+          "case": "gapbs-bfs-gnutella-8",
+          "window": 2,
+          "requests": 2645,
+          "first_tick": 12928494000,
+          "last_tick": 13189238000,
+          "SRRIP": 2022,
+          "SRRIP+recency": 2030,
+          "SRRIP+oracle tie": 1588,
+          "MIN": 1341,
+          "oracle_saved_misses": 434,
+          "oracle_saved_per_1000_reads": 164.08317580340264,
+          "oracle_gap_closed": 0.6372980910425844
+        },
+        {
+          "case": "gapbs-bfs-gnutella-8",
+          "window": 3,
+          "requests": 2646,
+          "first_tick": 13189241000,
+          "last_tick": 13399849000,
+          "SRRIP": 1337,
+          "SRRIP+recency": 1357,
+          "SRRIP+oracle tie": 395,
+          "MIN": 315,
+          "oracle_saved_misses": 942,
+          "oracle_saved_per_1000_reads": 356.0090702947846,
+          "oracle_gap_closed": 0.9217221135029354
+        },
+        {
+          "case": "gapbs-bfs-gnutella-8",
+          "window": 4,
+          "requests": 2645,
+          "first_tick": 13399979000,
+          "last_tick": 13541841000,
+          "SRRIP": 590,
+          "SRRIP+recency": 605,
+          "SRRIP+oracle tie": 129,
+          "MIN": 110,
+          "oracle_saved_misses": 461,
+          "oracle_saved_per_1000_reads": 174.29111531190927,
+          "oracle_gap_closed": 0.9604166666666667
+        },
+        {
+          "case": "gapbs-bfs-gnutella-8",
+          "window": 5,
+          "requests": 2646,
+          "first_tick": 13541868000,
+          "last_tick": 13664073000,
+          "SRRIP": 673,
+          "SRRIP+recency": 655,
+          "SRRIP+oracle tie": 602,
+          "MIN": 558,
+          "oracle_saved_misses": 71,
+          "oracle_saved_per_1000_reads": 26.832955404383977,
+          "oracle_gap_closed": 0.6173913043478261
+        }
+      ]
+    },
+    {
+      "case": "gapbs-cc-gnutella-8",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 8,
+      "measurement": "roi",
+      "cache_bytes": 131072,
+      "requests": 15715,
+      "unique_blocks": 4643,
+      "sets_accessed": 256,
+      "sets_with_more_distinct_blocks_than_ways": 256,
+      "max_distinct_blocks_in_a_set": 22,
+      "pc_known": 15715,
+      "top_pcs": [
+        [
+          "0x11258",
+          2575
+        ],
+        [
+          "0x1144c",
+          1856
+        ],
+        [
+          "0x1123c",
+          1577
+        ],
+        [
+          "0x11268",
+          1337
+        ],
+        [
+          "0x1143c",
+          902
+        ]
+      ],
+      "live_tag_misses": 7422,
+      "read_outcome_disagreements": 370,
+      "live_ties": {
+        "1": 2262,
+        "2": 1969,
+        "3": 1537,
+        "4": 990,
+        "5": 530,
+        "6": 230,
+        "7": 55,
+        "8": 23
+      },
+      "live_tie_fraction": 0.7022116903633491,
+      "replay_ties": {
+        "1": 906,
+        "2": 940,
+        "3": 972,
+        "4": 1001,
+        "5": 870,
+        "6": 714,
+        "7": 286,
+        "8": 15
+      },
+      "opportunities": {
+        "better_tie_restricted": 1222,
+        "better_tie_unrestricted": 1487,
+        "same_tie_restricted": 394,
+        "same_tie_unrestricted": 2601
+      },
+      "examples": {
+        "same_tie_unrestricted": {
+          "request": 2117,
+          "set": 74,
+          "incoming_block": 33098,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 26698,
+              "rrpv": 2,
+              "next_request": 7521
+            },
+            {
+              "way": 1,
+              "block": 27978,
+              "rrpv": 1,
+              "next_request": 3664
+            },
+            {
+              "way": 2,
+              "block": 28234,
+              "rrpv": 2,
+              "next_request": 2931
+            },
+            {
+              "way": 3,
+              "block": 32330,
+              "rrpv": 2,
+              "next_request": 3933
+            },
+            {
+              "way": 4,
+              "block": 30026,
+              "rrpv": 2,
+              "next_request": 4170
+            },
+            {
+              "way": 5,
+              "block": 32586,
+              "rrpv": 2,
+              "next_request": 4448
+            },
+            {
+              "way": 6,
+              "block": 32842,
+              "rrpv": 2,
+              "next_request": 4988
+            },
+            {
+              "way": 7,
+              "block": 30282,
+              "rrpv": 2,
+              "next_request": 5195
+            }
+          ]
+        },
+        "better_tie_unrestricted": {
+          "request": 2408,
+          "set": 64,
+          "incoming_block": 32064,
+          "highest_rrpv": 2,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 27968,
+              "rrpv": 1,
+              "next_request": 3654
+            },
+            {
+              "way": 1,
+              "block": 28224,
+              "rrpv": 2,
+              "next_request": 2869
+            },
+            {
+              "way": 2,
+              "block": 32320,
+              "rrpv": 2,
+              "next_request": 3916
+            },
+            {
+              "way": 3,
+              "block": 30016,
+              "rrpv": 2,
+              "next_request": 4127
+            },
+            {
+              "way": 4,
+              "block": 32576,
+              "rrpv": 2,
+              "next_request": 4431
+            },
+            {
+              "way": 5,
+              "block": 32832,
+              "rrpv": 2,
+              "next_request": 4969
+            },
+            {
+              "way": 6,
+              "block": 30272,
+              "rrpv": 2,
+              "next_request": 5159
+            },
+            {
+              "way": 7,
+              "block": 33088,
+              "rrpv": 2,
+              "next_request": 5595
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 2448,
+          "set": 74,
+          "incoming_block": 32074,
+          "highest_rrpv": 3,
+          "default_way": 2,
+          "ways": [
+            {
+              "way": 0,
+              "block": 33098,
+              "rrpv": 2,
+              "next_request": 5619
+            },
+            {
+              "way": 1,
+              "block": 27978,
+              "rrpv": 2,
+              "next_request": 3664
+            },
+            {
+              "way": 2,
+              "block": 28234,
+              "rrpv": 3,
+              "next_request": 2931
+            },
+            {
+              "way": 3,
+              "block": 32330,
+              "rrpv": 3,
+              "next_request": 3933
+            },
+            {
+              "way": 4,
+              "block": 30026,
+              "rrpv": 3,
+              "next_request": 4170
+            },
+            {
+              "way": 5,
+              "block": 32586,
+              "rrpv": 3,
+              "next_request": 4448
+            },
+            {
+              "way": 6,
+              "block": 32842,
+              "rrpv": 3,
+              "next_request": 4988
+            },
+            {
+              "way": 7,
+              "block": 30282,
+              "rrpv": 3,
+              "next_request": 5195
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 4448,
+          "set": 74,
+          "incoming_block": 32586,
+          "highest_rrpv": 3,
+          "default_way": 7,
+          "ways": [
+            {
+              "way": 0,
+              "block": 33098,
+              "rrpv": 2,
+              "next_request": 5619
+            },
+            {
+              "way": 1,
+              "block": 27978,
+              "rrpv": 1,
+              "next_request": 4464
+            },
+            {
+              "way": 2,
+              "block": 32074,
+              "rrpv": 2,
+              "next_request": 5982
+            },
+            {
+              "way": 3,
+              "block": 33354,
+              "rrpv": 2,
+              "next_request": 6339
+            },
+            {
+              "way": 4,
+              "block": 28234,
+              "rrpv": 1,
+              "next_request": 6485
+            },
+            {
+              "way": 5,
+              "block": 32330,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 6,
+              "block": 30026,
+              "rrpv": 2,
+              "next_request": 10431
+            },
+            {
+              "way": 7,
+              "block": 30282,
+              "rrpv": 3,
+              "next_request": 5195
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 7752,
+        "SRRIP+recency": 7753,
+        "SRRIP+oracle tie": 5927,
+        "MIN": 5164
+      },
+      "oracle_gap_closed": 0.705177743431221,
+      "stats": {
+        "simTicks": 1089076000,
+        "hostSeconds": 5.0,
+        "simInsts": 928731,
+        "system.cpu.numCycles": 1089076,
+        "system.l2cache.demandMisses::total": 7579,
+        "system.l2cache.replacements": 7596
+      },
+      "windows": [
+        {
+          "case": "gapbs-cc-gnutella-8",
+          "window": 1,
+          "requests": 3143,
+          "first_tick": 13553645000,
+          "last_tick": 13718050000,
+          "SRRIP": 2286,
+          "SRRIP+recency": 2286,
+          "SRRIP+oracle tie": 2240,
+          "MIN": 2240,
+          "oracle_saved_misses": 46,
+          "oracle_saved_per_1000_reads": 14.635698377346484,
+          "oracle_gap_closed": 1.0
+        },
+        {
+          "case": "gapbs-cc-gnutella-8",
+          "window": 2,
+          "requests": 3143,
+          "first_tick": 13718076000,
+          "last_tick": 13978435000,
+          "SRRIP": 1742,
+          "SRRIP+recency": 1743,
+          "SRRIP+oracle tie": 576,
+          "MIN": 467,
+          "oracle_saved_misses": 1166,
+          "oracle_saved_per_1000_reads": 370.98313713013044,
+          "oracle_gap_closed": 0.9145098039215687
+        },
+        {
+          "case": "gapbs-cc-gnutella-8",
+          "window": 3,
+          "requests": 3143,
+          "first_tick": 13978503000,
+          "last_tick": 14283509000,
+          "SRRIP": 891,
+          "SRRIP+recency": 891,
+          "SRRIP+oracle tie": 550,
+          "MIN": 657,
+          "oracle_saved_misses": 341,
+          "oracle_saved_per_1000_reads": 108.49506840598154,
+          "oracle_gap_closed": 1.4572649572649572
+        },
+        {
+          "case": "gapbs-cc-gnutella-8",
+          "window": 4,
+          "requests": 3143,
+          "first_tick": 14283552000,
+          "last_tick": 14450219000,
+          "SRRIP": 1323,
+          "SRRIP+recency": 1323,
+          "SRRIP+oracle tie": 1103,
+          "MIN": 860,
+          "oracle_saved_misses": 220,
+          "oracle_saved_per_1000_reads": 69.99681832643971,
+          "oracle_gap_closed": 0.47516198704103674
+        },
+        {
+          "case": "gapbs-cc-gnutella-8",
+          "window": 5,
+          "requests": 3143,
+          "first_tick": 14450246000,
+          "last_tick": 14641160000,
+          "SRRIP": 1510,
+          "SRRIP+recency": 1510,
+          "SRRIP+oracle tie": 1458,
+          "MIN": 940,
+          "oracle_saved_misses": 52,
+          "oracle_saved_per_1000_reads": 16.54470251352211,
+          "oracle_gap_closed": 0.0912280701754386
+        }
+      ]
+    },
+    {
+      "case": "gapbs-pr-email-8",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 8,
+      "measurement": "roi",
+      "cache_bytes": 131072,
+      "requests": 40312,
+      "unique_blocks": 1964,
+      "sets_accessed": 256,
+      "sets_with_more_distinct_blocks_than_ways": 98,
+      "max_distinct_blocks_in_a_set": 11,
+      "pc_known": 40312,
+      "top_pcs": [
+        [
+          "0x13060",
+          32718
+        ],
+        [
+          "0x13050",
+          2667
+        ],
+        [
+          "0x13080",
+          2661
+        ],
+        [
+          "0x1308c",
+          1320
+        ],
+        [
+          "0x13070",
+          545
+        ]
+      ],
+      "live_tag_misses": 11526,
+      "read_outcome_disagreements": 658,
+      "live_ties": {
+        "1": 2907,
+        "2": 2668,
+        "3": 2232,
+        "4": 1644,
+        "5": 1273,
+        "6": 689,
+        "7": 268,
+        "8": 45
+      },
+      "live_tie_fraction": 0.7520893740405936,
+      "replay_ties": {
+        "1": 1259,
+        "2": 1300,
+        "3": 1313,
+        "4": 1315,
+        "5": 1314,
+        "6": 1312,
+        "7": 1220,
+        "8": 1152
+      },
+      "opportunities": {
+        "better_tie_restricted": 7312,
+        "better_tie_unrestricted": 1499,
+        "same_tie_restricted": 1261,
+        "same_tie_unrestricted": 113
+      },
+      "examples": {
+        "better_tie_restricted": {
+          "request": 1707,
+          "set": 163,
+          "incoming_block": 33955,
+          "highest_rrpv": 2,
+          "default_way": 3,
+          "ways": [
+            {
+              "way": 0,
+              "block": 26787,
+              "rrpv": 1,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 27811,
+              "rrpv": 1,
+              "next_request": 3050
+            },
+            {
+              "way": 2,
+              "block": 29859,
+              "rrpv": 1,
+              "next_request": 2304
+            },
+            {
+              "way": 3,
+              "block": 32931,
+              "rrpv": 2,
+              "next_request": 2446
+            },
+            {
+              "way": 4,
+              "block": 33187,
+              "rrpv": 2,
+              "next_request": 2728
+            },
+            {
+              "way": 5,
+              "block": 33443,
+              "rrpv": 2,
+              "next_request": 3019
+            },
+            {
+              "way": 6,
+              "block": 33699,
+              "rrpv": 2,
+              "next_request": 3315
+            },
+            {
+              "way": 7,
+              "block": 32675,
+              "rrpv": 2,
+              "next_request": 3322
+            }
+          ]
+        },
+        "better_tie_unrestricted": {
+          "request": 1802,
+          "set": 236,
+          "incoming_block": 34028,
+          "highest_rrpv": 2,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 27884,
+              "rrpv": 1,
+              "next_request": 2162
+            },
+            {
+              "way": 1,
+              "block": 29932,
+              "rrpv": 2,
+              "next_request": 2174
+            },
+            {
+              "way": 2,
+              "block": 32748,
+              "rrpv": 2,
+              "next_request": 2243
+            },
+            {
+              "way": 3,
+              "block": 33004,
+              "rrpv": 2,
+              "next_request": 2527
+            },
+            {
+              "way": 4,
+              "block": 33260,
+              "rrpv": 2,
+              "next_request": 2810
+            },
+            {
+              "way": 5,
+              "block": 33516,
+              "rrpv": 2,
+              "next_request": 3100
+            },
+            {
+              "way": 6,
+              "block": 33772,
+              "rrpv": 2,
+              "next_request": 3399
+            },
+            {
+              "way": 7,
+              "block": 27372,
+              "rrpv": 2,
+              "next_request": 1843
+            }
+          ]
+        },
+        "same_tie_unrestricted": {
+          "request": 1810,
+          "set": 241,
+          "incoming_block": 34033,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 27377,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 27889,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 29937,
+              "rrpv": 2,
+              "next_request": 2179
+            },
+            {
+              "way": 3,
+              "block": 32753,
+              "rrpv": 2,
+              "next_request": 2249
+            },
+            {
+              "way": 4,
+              "block": 33009,
+              "rrpv": 2,
+              "next_request": 2532
+            },
+            {
+              "way": 5,
+              "block": 33265,
+              "rrpv": 2,
+              "next_request": 2815
+            },
+            {
+              "way": 6,
+              "block": 33521,
+              "rrpv": 2,
+              "next_request": 3107
+            },
+            {
+              "way": 7,
+              "block": 33777,
+              "rrpv": 2,
+              "next_request": 3405
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 2810,
+          "set": 236,
+          "incoming_block": 33260,
+          "highest_rrpv": 3,
+          "default_way": 6,
+          "ways": [
+            {
+              "way": 0,
+              "block": 27884,
+              "rrpv": 1,
+              "next_request": 4070
+            },
+            {
+              "way": 1,
+              "block": 34028,
+              "rrpv": 2,
+              "next_request": 3711
+            },
+            {
+              "way": 2,
+              "block": 34796,
+              "rrpv": 2,
+              "next_request": 3927
+            },
+            {
+              "way": 3,
+              "block": 29932,
+              "rrpv": 2,
+              "next_request": 4083
+            },
+            {
+              "way": 4,
+              "block": 32748,
+              "rrpv": 2,
+              "next_request": 4152
+            },
+            {
+              "way": 5,
+              "block": 33004,
+              "rrpv": 2,
+              "next_request": 4436
+            },
+            {
+              "way": 6,
+              "block": 33772,
+              "rrpv": 3,
+              "next_request": 3399
+            },
+            {
+              "way": 7,
+              "block": 27372,
+              "rrpv": 0,
+              "next_request": 3752
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 12036,
+        "SRRIP+recency": 12071,
+        "SRRIP+oracle tie": 3276,
+        "MIN": 3262
+      },
+      "oracle_gap_closed": 0.9984043765671301,
+      "stats": {
+        "simTicks": 2331503000,
+        "hostSeconds": 11.58,
+        "simInsts": 4183040,
+        "system.cpu.numCycles": 2331504,
+        "system.l2cache.demandMisses::total": 11576,
+        "system.l2cache.replacements": 11726
+      },
+      "windows": [
+        {
+          "case": "gapbs-pr-email-8",
+          "window": 1,
+          "requests": 8062,
+          "first_tick": 15482548000,
+          "last_tick": 15997612000,
+          "SRRIP": 3394,
+          "SRRIP+recency": 3395,
+          "SRRIP+oracle tie": 2128,
+          "MIN": 2123,
+          "oracle_saved_misses": 1266,
+          "oracle_saved_per_1000_reads": 157.0329942942198,
+          "oracle_gap_closed": 0.996066089693155
+        },
+        {
+          "case": "gapbs-pr-email-8",
+          "window": 2,
+          "requests": 8062,
+          "first_tick": 15997621000,
+          "last_tick": 16449801000,
+          "SRRIP": 2088,
+          "SRRIP+recency": 2120,
+          "SRRIP+oracle tie": 295,
+          "MIN": 295,
+          "oracle_saved_misses": 1793,
+          "oracle_saved_per_1000_reads": 222.40138923344082,
+          "oracle_gap_closed": 1.0
+        },
+        {
+          "case": "gapbs-pr-email-8",
+          "window": 3,
+          "requests": 8063,
+          "first_tick": 16449907000,
+          "last_tick": 16903186000,
+          "SRRIP": 2146,
+          "SRRIP+recency": 2148,
+          "SRRIP+oracle tie": 297,
+          "MIN": 260,
+          "oracle_saved_misses": 1849,
+          "oracle_saved_per_1000_reads": 229.3191119930547,
+          "oracle_gap_closed": 0.9803817603393425
+        },
+        {
+          "case": "gapbs-pr-email-8",
+          "window": 4,
+          "requests": 8062,
+          "first_tick": 16903222000,
+          "last_tick": 17357389000,
+          "SRRIP": 2181,
+          "SRRIP+recency": 2181,
+          "SRRIP+oracle tie": 265,
+          "MIN": 271,
+          "oracle_saved_misses": 1916,
+          "oracle_saved_per_1000_reads": 237.6581493425949,
+          "oracle_gap_closed": 1.0031413612565445
+        },
+        {
+          "case": "gapbs-pr-email-8",
+          "window": 5,
+          "requests": 8063,
+          "first_tick": 17357458000,
+          "last_tick": 17813939000,
+          "SRRIP": 2227,
+          "SRRIP+recency": 2227,
+          "SRRIP+oracle tie": 291,
+          "MIN": 313,
+          "oracle_saved_misses": 1936,
+          "oracle_saved_per_1000_reads": 240.10914051841746,
+          "oracle_gap_closed": 1.0114942528735633
+        }
+      ]
+    },
+    {
+      "case": "gapbs-pr-gnutella-8",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 8,
+      "measurement": "roi",
+      "cache_bytes": 131072,
+      "requests": 65731,
+      "unique_blocks": 3693,
+      "sets_accessed": 256,
+      "sets_with_more_distinct_blocks_than_ways": 256,
+      "max_distinct_blocks_in_a_set": 18,
+      "pc_known": 65731,
+      "top_pcs": [
+        [
+          "0x13070",
+          40193
+        ],
+        [
+          "0x13060",
+          9094
+        ],
+        [
+          "0x13080",
+          5565
+        ],
+        [
+          "0x13050",
+          5559
+        ],
+        [
+          "0x1308c",
+          2807
+        ]
+      ],
+      "live_tag_misses": 24075,
+      "read_outcome_disagreements": 300,
+      "live_ties": {
+        "1": 7413,
+        "2": 6929,
+        "3": 5486,
+        "4": 3046,
+        "5": 1032,
+        "6": 204,
+        "7": 35,
+        "8": 2
+      },
+      "live_tie_fraction": 0.6930053422785439,
+      "replay_ties": {
+        "1": 3366,
+        "2": 3379,
+        "3": 3510,
+        "4": 3532,
+        "5": 3523,
+        "6": 3355,
+        "7": 1477,
+        "8": 5
+      },
+      "opportunities": {
+        "better_tie_restricted": 13452,
+        "better_tie_unrestricted": 3915,
+        "same_tie_restricted": 3122,
+        "same_tie_unrestricted": 1658
+      },
+      "examples": {
+        "better_tie_unrestricted": {
+          "request": 1599,
+          "set": 226,
+          "incoming_block": 29922,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 27874,
+              "rrpv": 2,
+              "next_request": 5340
+            },
+            {
+              "way": 1,
+              "block": 28130,
+              "rrpv": 2,
+              "next_request": 9555
+            },
+            {
+              "way": 2,
+              "block": 27362,
+              "rrpv": 2,
+              "next_request": 65726
+            },
+            {
+              "way": 3,
+              "block": 28386,
+              "rrpv": 2,
+              "next_request": 1951
+            },
+            {
+              "way": 4,
+              "block": 30178,
+              "rrpv": 2,
+              "next_request": 6857
+            },
+            {
+              "way": 5,
+              "block": 31970,
+              "rrpv": 2,
+              "next_request": 8930
+            },
+            {
+              "way": 6,
+              "block": 32226,
+              "rrpv": 2,
+              "next_request": 10521
+            },
+            {
+              "way": 7,
+              "block": 28642,
+              "rrpv": 2,
+              "next_request": 3875
+            }
+          ]
+        },
+        "same_tie_unrestricted": {
+          "request": 2967,
+          "set": 241,
+          "incoming_block": 36337,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 27377,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 27889,
+              "rrpv": 2,
+              "next_request": 5770
+            },
+            {
+              "way": 2,
+              "block": 28145,
+              "rrpv": 2,
+              "next_request": 9747
+            },
+            {
+              "way": 3,
+              "block": 30193,
+              "rrpv": 2,
+              "next_request": 7070
+            },
+            {
+              "way": 4,
+              "block": 28401,
+              "rrpv": 0,
+              "next_request": 3364
+            },
+            {
+              "way": 5,
+              "block": 31985,
+              "rrpv": 2,
+              "next_request": 9060
+            },
+            {
+              "way": 6,
+              "block": 32241,
+              "rrpv": 2,
+              "next_request": 10586
+            },
+            {
+              "way": 7,
+              "block": 29937,
+              "rrpv": 2,
+              "next_request": 10920
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 3290,
+          "set": 163,
+          "incoming_block": 33699,
+          "highest_rrpv": 2,
+          "default_way": 4,
+          "ways": [
+            {
+              "way": 0,
+              "block": 26787,
+              "rrpv": 1,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 27811,
+              "rrpv": 1,
+              "next_request": 12249
+            },
+            {
+              "way": 2,
+              "block": 29859,
+              "rrpv": 1,
+              "next_request": 11693
+            },
+            {
+              "way": 3,
+              "block": 28067,
+              "rrpv": 0,
+              "next_request": 3499
+            },
+            {
+              "way": 4,
+              "block": 30115,
+              "rrpv": 2,
+              "next_request": 6012
+            },
+            {
+              "way": 5,
+              "block": 28579,
+              "rrpv": 0,
+              "next_request": 3398
+            },
+            {
+              "way": 6,
+              "block": 32163,
+              "rrpv": 2,
+              "next_request": 10224
+            },
+            {
+              "way": 7,
+              "block": 36259,
+              "rrpv": 2,
+              "next_request": 11661
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 6012,
+          "set": 163,
+          "incoming_block": 30115,
+          "highest_rrpv": 3,
+          "default_way": 7,
+          "ways": [
+            {
+              "way": 0,
+              "block": 26787,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 27811,
+              "rrpv": 2,
+              "next_request": 12249
+            },
+            {
+              "way": 2,
+              "block": 29859,
+              "rrpv": 2,
+              "next_request": 11693
+            },
+            {
+              "way": 3,
+              "block": 28067,
+              "rrpv": 0,
+              "next_request": 6788
+            },
+            {
+              "way": 4,
+              "block": 33699,
+              "rrpv": 2,
+              "next_request": 12449
+            },
+            {
+              "way": 5,
+              "block": 28579,
+              "rrpv": 0,
+              "next_request": 6165
+            },
+            {
+              "way": 6,
+              "block": 36515,
+              "rrpv": 2,
+              "next_request": 13375
+            },
+            {
+              "way": 7,
+              "block": 36259,
+              "rrpv": 3,
+              "next_request": 11661
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 24195,
+        "SRRIP+recency": 24212,
+        "SRRIP+oracle tie": 21889,
+        "MIN": 14152
+      },
+      "oracle_gap_closed": 0.2296126655381858,
+      "stats": {
+        "simTicks": 2263750000,
+        "hostSeconds": 12.18,
+        "simInsts": 2146612,
+        "system.cpu.numCycles": 2263750,
+        "system.l2cache.demandMisses::total": 24129,
+        "system.l2cache.replacements": 24147
+      },
+      "windows": [
+        {
+          "case": "gapbs-pr-gnutella-8",
+          "window": 1,
+          "requests": 13146,
+          "first_tick": 12766356000,
+          "last_tick": 13203838000,
+          "SRRIP": 5116,
+          "SRRIP+recency": 5119,
+          "SRRIP+oracle tie": 4651,
+          "MIN": 3829,
+          "oracle_saved_misses": 465,
+          "oracle_saved_per_1000_reads": 35.371976266544955,
+          "oracle_gap_closed": 0.3613053613053613
+        },
+        {
+          "case": "gapbs-pr-gnutella-8",
+          "window": 2,
+          "requests": 13146,
+          "first_tick": 13203865000,
+          "last_tick": 13640705000,
+          "SRRIP": 4531,
+          "SRRIP+recency": 4537,
+          "SRRIP+oracle tie": 4054,
+          "MIN": 2659,
+          "oracle_saved_misses": 477,
+          "oracle_saved_per_1000_reads": 36.28480146052031,
+          "oracle_gap_closed": 0.2548076923076923
+        },
+        {
+          "case": "gapbs-pr-gnutella-8",
+          "window": 3,
+          "requests": 13146,
+          "first_tick": 13640740000,
+          "last_tick": 14115739000,
+          "SRRIP": 4976,
+          "SRRIP+recency": 4980,
+          "SRRIP+oracle tie": 4497,
+          "MIN": 2534,
+          "oracle_saved_misses": 479,
+          "oracle_saved_per_1000_reads": 36.436938992849534,
+          "oracle_gap_closed": 0.19615069615069616
+        },
+        {
+          "case": "gapbs-pr-gnutella-8",
+          "window": 4,
+          "requests": 13146,
+          "first_tick": 14115740000,
+          "last_tick": 14542953000,
+          "SRRIP": 4408,
+          "SRRIP+recency": 4410,
+          "SRRIP+oracle tie": 4020,
+          "MIN": 2503,
+          "oracle_saved_misses": 388,
+          "oracle_saved_per_1000_reads": 29.51468127186977,
+          "oracle_gap_closed": 0.2036745406824147
+        },
+        {
+          "case": "gapbs-pr-gnutella-8",
+          "window": 5,
+          "requests": 13147,
+          "first_tick": 14542954000,
+          "last_tick": 15029994000,
+          "SRRIP": 5164,
+          "SRRIP+recency": 5166,
+          "SRRIP+oracle tie": 4667,
+          "MIN": 2627,
+          "oracle_saved_misses": 497,
+          "oracle_saved_per_1000_reads": 37.8033011333384,
+          "oracle_gap_closed": 0.19590067008277492
+        }
+      ]
+    },
+    {
+      "case": "mixed-4",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 4,
+      "measurement": "whole-program",
+      "cache_bytes": 65536,
+      "requests": 155520,
+      "unique_blocks": 576,
+      "sets_accessed": 48,
+      "sets_with_more_distinct_blocks_than_ways": 48,
+      "max_distinct_blocks_in_a_set": 12,
+      "pc_known": 155520,
+      "top_pcs": [
+        [
+          "0x1000c",
+          155520
+        ]
+      ],
+      "live_tag_misses": 138192,
+      "read_outcome_disagreements": 5808,
+      "live_ties": {
+        "1": 40272,
+        "2": 34464,
+        "3": 34512,
+        "4": 28752
+      },
+      "live_tie_fraction": 0.7081739130434783,
+      "replay_ties": {
+        "1": 37392,
+        "2": 35952,
+        "3": 35952,
+        "4": 34512
+      },
+      "opportunities": {
+        "better_tie_restricted": 50256,
+        "better_tie_unrestricted": 43008,
+        "same_tie_restricted": 38736,
+        "same_tie_unrestricted": 11808
+      },
+      "examples": {
+        "better_tie_unrestricted": {
+          "request": 241,
+          "set": 64,
+          "incoming_block": 1088,
+          "highest_rrpv": 2,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 1,
+              "next_request": 529
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 2,
+              "next_request": 577
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 2,
+              "next_request": 625
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 2,
+              "next_request": 817
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 289,
+          "set": 64,
+          "incoming_block": 1344,
+          "highest_rrpv": 3,
+          "default_way": 2,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 2,
+              "next_request": 529
+            },
+            {
+              "way": 1,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": 865
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 3,
+              "next_request": 625
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 3,
+              "next_request": 817
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 337,
+          "set": 64,
+          "incoming_block": 1600,
+          "highest_rrpv": 3,
+          "default_way": 3,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 2,
+              "next_request": 529
+            },
+            {
+              "way": 1,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": 865
+            },
+            {
+              "way": 2,
+              "block": 1344,
+              "rrpv": 2,
+              "next_request": 913
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 3,
+              "next_request": 817
+            }
+          ]
+        },
+        "same_tie_unrestricted": {
+          "request": 817,
+          "set": 64,
+          "incoming_block": 832,
+          "highest_rrpv": 2,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 320,
+              "rrpv": 1,
+              "next_request": 1057
+            },
+            {
+              "way": 1,
+              "block": 576,
+              "rrpv": 2,
+              "next_request": 1393
+            },
+            {
+              "way": 2,
+              "block": 2624,
+              "rrpv": 2,
+              "next_request": 1201
+            },
+            {
+              "way": 3,
+              "block": 2880,
+              "rrpv": 2,
+              "next_request": 1249
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 144000,
+        "SRRIP+recency": 144000,
+        "SRRIP+oracle tie": 136800,
+        "MIN": 100896
+      },
+      "oracle_gap_closed": 0.16703786191536749,
+      "stats": {
+        "simTicks": 14254047000,
+        "hostSeconds": 14.29,
+        "simInsts": 466565,
+        "system.cpu.numCycles": 14254048,
+        "system.l2cache.demandMisses::total": 138195,
+        "system.l2cache.replacements": 138000
+      },
+      "windows": [
+        {
+          "case": "mixed-4",
+          "window": 1,
+          "requests": 31104,
+          "first_tick": 118000,
+          "last_tick": 2847954000,
+          "SRRIP": 28800,
+          "SRRIP+recency": 28800,
+          "SRRIP+oracle tie": 27360,
+          "MIN": 20256,
+          "oracle_saved_misses": 1440,
+          "oracle_saved_per_1000_reads": 46.2962962962963,
+          "oracle_gap_closed": 0.16853932584269662
+        },
+        {
+          "case": "mixed-4",
+          "window": 2,
+          "requests": 31104,
+          "first_tick": 2848050000,
+          "last_tick": 5699994000,
+          "SRRIP": 28800,
+          "SRRIP+recency": 28800,
+          "SRRIP+oracle tie": 27360,
+          "MIN": 20160,
+          "oracle_saved_misses": 1440,
+          "oracle_saved_per_1000_reads": 46.2962962962963,
+          "oracle_gap_closed": 0.16666666666666666
+        },
+        {
+          "case": "mixed-4",
+          "window": 3,
+          "requests": 31104,
+          "first_tick": 5700090000,
+          "last_tick": 8551503000,
+          "SRRIP": 28800,
+          "SRRIP+recency": 28800,
+          "SRRIP+oracle tie": 27360,
+          "MIN": 20160,
+          "oracle_saved_misses": 1440,
+          "oracle_saved_per_1000_reads": 46.2962962962963,
+          "oracle_gap_closed": 0.16666666666666666
+        },
+        {
+          "case": "mixed-4",
+          "window": 4,
+          "requests": 31104,
+          "first_tick": 8551599000,
+          "last_tick": 11402725000,
+          "SRRIP": 28800,
+          "SRRIP+recency": 28800,
+          "SRRIP+oracle tie": 27360,
+          "MIN": 20160,
+          "oracle_saved_misses": 1440,
+          "oracle_saved_per_1000_reads": 46.2962962962963,
+          "oracle_gap_closed": 0.16666666666666666
+        },
+        {
+          "case": "mixed-4",
+          "window": 5,
+          "requests": 31104,
+          "first_tick": 11402821000,
+          "last_tick": 14253946000,
+          "SRRIP": 28800,
+          "SRRIP+recency": 28800,
+          "SRRIP+oracle tie": 27360,
+          "MIN": 20160,
+          "oracle_saved_misses": 1440,
+          "oracle_saved_per_1000_reads": 46.2962962962963,
+          "oracle_gap_closed": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "case": "mixed-8",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 8,
+      "measurement": "whole-program",
+      "cache_bytes": 131072,
+      "requests": 155520,
+      "unique_blocks": 576,
+      "sets_accessed": 48,
+      "sets_with_more_distinct_blocks_than_ways": 48,
+      "max_distinct_blocks_in_a_set": 12,
+      "pc_known": 155520,
+      "top_pcs": [
+        [
+          "0x1000c",
+          155520
+        ]
+      ],
+      "live_tag_misses": 120336,
+      "read_outcome_disagreements": 816,
+      "live_ties": {
+        "1": 33120,
+        "2": 24144,
+        "3": 22128,
+        "4": 18432,
+        "5": 13488,
+        "6": 7296,
+        "7": 1344
+      },
+      "live_tie_fraction": 0.723889555822329,
+      "replay_ties": {
+        "1": 18864,
+        "2": 18864,
+        "3": 18864,
+        "4": 18864,
+        "5": 18048,
+        "6": 17280,
+        "7": 9888
+      },
+      "opportunities": {
+        "better_tie_restricted": 75312,
+        "better_tie_unrestricted": 23088,
+        "same_tie_restricted": 22080,
+        "same_tie_unrestricted": 192
+      },
+      "examples": {
+        "better_tie_unrestricted": {
+          "request": 433,
+          "set": 64,
+          "incoming_block": 2112,
+          "highest_rrpv": 2,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 1,
+              "next_request": 529
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 2,
+              "next_request": 577
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 2,
+              "next_request": 625
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 2,
+              "next_request": 817
+            },
+            {
+              "way": 4,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": 865
+            },
+            {
+              "way": 5,
+              "block": 1344,
+              "rrpv": 2,
+              "next_request": 913
+            },
+            {
+              "way": 6,
+              "block": 1600,
+              "rrpv": 2,
+              "next_request": 961
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 2,
+              "next_request": 1009
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 481,
+          "set": 64,
+          "incoming_block": 2368,
+          "highest_rrpv": 3,
+          "default_way": 2,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 2,
+              "next_request": 529
+            },
+            {
+              "way": 1,
+              "block": 2112,
+              "rrpv": 2,
+              "next_request": 1105
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 3,
+              "next_request": 625
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 3,
+              "next_request": 817
+            },
+            {
+              "way": 4,
+              "block": 1088,
+              "rrpv": 3,
+              "next_request": 865
+            },
+            {
+              "way": 5,
+              "block": 1344,
+              "rrpv": 3,
+              "next_request": 913
+            },
+            {
+              "way": 6,
+              "block": 1600,
+              "rrpv": 3,
+              "next_request": 961
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 3,
+              "next_request": 1009
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 817,
+          "set": 64,
+          "incoming_block": 832,
+          "highest_rrpv": 3,
+          "default_way": 7,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 1,
+              "next_request": 1297
+            },
+            {
+              "way": 1,
+              "block": 2112,
+              "rrpv": 2,
+              "next_request": 1105
+            },
+            {
+              "way": 2,
+              "block": 2368,
+              "rrpv": 2,
+              "next_request": 1153
+            },
+            {
+              "way": 3,
+              "block": 320,
+              "rrpv": 1,
+              "next_request": 1057
+            },
+            {
+              "way": 4,
+              "block": 576,
+              "rrpv": 2,
+              "next_request": 1393
+            },
+            {
+              "way": 5,
+              "block": 2624,
+              "rrpv": 2,
+              "next_request": 1201
+            },
+            {
+              "way": 6,
+              "block": 2880,
+              "rrpv": 2,
+              "next_request": 1249
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 3,
+              "next_request": 1009
+            }
+          ]
+        },
+        "same_tie_unrestricted": {
+          "request": 155185,
+          "set": 64,
+          "incoming_block": 1600,
+          "highest_rrpv": 3,
+          "default_way": 4,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 1344,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 3,
+              "block": 320,
+              "rrpv": 1,
+              "next_request": 155281
+            },
+            {
+              "way": 4,
+              "block": 576,
+              "rrpv": 3,
+              "next_request": null
+            },
+            {
+              "way": 5,
+              "block": 2624,
+              "rrpv": 3,
+              "next_request": 155425
+            },
+            {
+              "way": 6,
+              "block": 2880,
+              "rrpv": 3,
+              "next_request": 155473
+            },
+            {
+              "way": 7,
+              "block": 832,
+              "rrpv": 3,
+              "next_request": null
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 121056,
+        "SRRIP+recency": 122688,
+        "SRRIP+oracle tie": 75936,
+        "MIN": 49248
+      },
+      "oracle_gap_closed": 0.6283422459893048,
+      "stats": {
+        "simTicks": 12965626000,
+        "hostSeconds": 13.61,
+        "simInsts": 466565,
+        "system.cpu.numCycles": 12965627,
+        "system.l2cache.demandMisses::total": 120339,
+        "system.l2cache.replacements": 119952
+      },
+      "windows": [
+        {
+          "case": "mixed-8",
+          "window": 1,
+          "requests": 31104,
+          "first_tick": 118000,
+          "last_tick": 2597930000,
+          "SRRIP": 24288,
+          "SRRIP+recency": 24576,
+          "SRRIP+oracle tie": 15360,
+          "MIN": 10080,
+          "oracle_saved_misses": 8928,
+          "oracle_saved_per_1000_reads": 287.037037037037,
+          "oracle_gap_closed": 0.6283783783783784
+        },
+        {
+          "case": "mixed-8",
+          "window": 2,
+          "requests": 31104,
+          "first_tick": 2598026000,
+          "last_tick": 5185571000,
+          "SRRIP": 24192,
+          "SRRIP+recency": 24528,
+          "SRRIP+oracle tie": 15120,
+          "MIN": 9792,
+          "oracle_saved_misses": 9072,
+          "oracle_saved_per_1000_reads": 291.6666666666667,
+          "oracle_gap_closed": 0.63
+        },
+        {
+          "case": "mixed-8",
+          "window": 3,
+          "requests": 31104,
+          "first_tick": 5185667000,
+          "last_tick": 7780760000,
+          "SRRIP": 24192,
+          "SRRIP+recency": 24528,
+          "SRRIP+oracle tie": 15168,
+          "MIN": 9792,
+          "oracle_saved_misses": 9024,
+          "oracle_saved_per_1000_reads": 290.12345679012344,
+          "oracle_gap_closed": 0.6266666666666667
+        },
+        {
+          "case": "mixed-8",
+          "window": 4,
+          "requests": 31104,
+          "first_tick": 7780856000,
+          "last_tick": 10372704000,
+          "SRRIP": 24192,
+          "SRRIP+recency": 24528,
+          "SRRIP+oracle tie": 15168,
+          "MIN": 9792,
+          "oracle_saved_misses": 9024,
+          "oracle_saved_per_1000_reads": 290.12345679012344,
+          "oracle_gap_closed": 0.6266666666666667
+        },
+        {
+          "case": "mixed-8",
+          "window": 5,
+          "requests": 31104,
+          "first_tick": 10372800000,
+          "last_tick": 12965525000,
+          "SRRIP": 24192,
+          "SRRIP+recency": 24528,
+          "SRRIP+oracle tie": 15120,
+          "MIN": 9792,
+          "oracle_saved_misses": 9072,
+          "oracle_saved_per_1000_reads": 291.6666666666667,
+          "oracle_gap_closed": 0.63
+        }
+      ]
+    },
+    {
+      "case": "npb-is-8",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 8,
+      "measurement": "whole-program",
+      "cache_bytes": 131072,
+      "requests": 503680,
+      "unique_blocks": 8696,
+      "sets_accessed": 256,
+      "sets_with_more_distinct_blocks_than_ways": 256,
+      "max_distinct_blocks_in_a_set": 37,
+      "pc_known": 503680,
+      "top_pcs": [
+        [
+          "0x10d5e",
+          327156
+        ],
+        [
+          "0x10d48",
+          45102
+        ],
+        [
+          "0x10cf8",
+          45045
+        ],
+        [
+          "0x10d8c",
+          45029
+        ],
+        [
+          "0x10d52",
+          19789
+        ]
+      ],
+      "live_tag_misses": 199205,
+      "read_outcome_disagreements": 4388,
+      "live_ties": {
+        "1": 59691,
+        "2": 51719,
+        "3": 38461,
+        "4": 25016,
+        "5": 14359,
+        "6": 7190,
+        "7": 2483,
+        "8": 829
+      },
+      "live_tie_fraction": 0.7011684722750666,
+      "replay_ties": {
+        "1": 39656,
+        "2": 37575,
+        "3": 32885,
+        "4": 26573,
+        "5": 20448,
+        "6": 15489,
+        "7": 12284,
+        "8": 9995
+      },
+      "opportunities": {
+        "better_tie_restricted": 70220,
+        "better_tie_unrestricted": 56070,
+        "same_tie_restricted": 47868,
+        "same_tie_unrestricted": 20747
+      },
+      "examples": {
+        "same_tie_unrestricted": {
+          "request": 1588,
+          "set": 2,
+          "incoming_block": 12290,
+          "highest_rrpv": 2,
+          "default_way": 2,
+          "ways": [
+            {
+              "way": 0,
+              "block": 2,
+              "rrpv": 1,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 6658,
+              "rrpv": 1,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 15618,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 3,
+              "block": 11010,
+              "rrpv": 2,
+              "next_request": 4442
+            },
+            {
+              "way": 4,
+              "block": 11266,
+              "rrpv": 2,
+              "next_request": 4698
+            },
+            {
+              "way": 5,
+              "block": 11522,
+              "rrpv": 2,
+              "next_request": 4955
+            },
+            {
+              "way": 6,
+              "block": 11778,
+              "rrpv": 2,
+              "next_request": 5214
+            },
+            {
+              "way": 7,
+              "block": 12034,
+              "rrpv": 2,
+              "next_request": 5472
+            }
+          ]
+        },
+        "better_tie_unrestricted": {
+          "request": 1594,
+          "set": 8,
+          "incoming_block": 12296,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 6664,
+              "rrpv": 2,
+              "next_request": 503617
+            },
+            {
+              "way": 1,
+              "block": 8,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 15624,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 3,
+              "block": 11016,
+              "rrpv": 2,
+              "next_request": 4448
+            },
+            {
+              "way": 4,
+              "block": 11272,
+              "rrpv": 2,
+              "next_request": 4704
+            },
+            {
+              "way": 5,
+              "block": 11528,
+              "rrpv": 2,
+              "next_request": 4961
+            },
+            {
+              "way": 6,
+              "block": 11784,
+              "rrpv": 2,
+              "next_request": 5220
+            },
+            {
+              "way": 7,
+              "block": 12040,
+              "rrpv": 2,
+              "next_request": 5478
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 1844,
+          "set": 2,
+          "incoming_block": 12546,
+          "highest_rrpv": 3,
+          "default_way": 3,
+          "ways": [
+            {
+              "way": 0,
+              "block": 2,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 6658,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 12290,
+              "rrpv": 2,
+              "next_request": 5730
+            },
+            {
+              "way": 3,
+              "block": 11010,
+              "rrpv": 3,
+              "next_request": 4442
+            },
+            {
+              "way": 4,
+              "block": 11266,
+              "rrpv": 3,
+              "next_request": 4698
+            },
+            {
+              "way": 5,
+              "block": 11522,
+              "rrpv": 3,
+              "next_request": 4955
+            },
+            {
+              "way": 6,
+              "block": 11778,
+              "rrpv": 3,
+              "next_request": 5214
+            },
+            {
+              "way": 7,
+              "block": 12034,
+              "rrpv": 3,
+              "next_request": 5472
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 2001,
+          "set": 159,
+          "incoming_block": 12703,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 15519,
+              "rrpv": 2,
+              "next_request": 503597
+            },
+            {
+              "way": 1,
+              "block": 6559,
+              "rrpv": 1,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 11167,
+              "rrpv": 2,
+              "next_request": 4599
+            },
+            {
+              "way": 3,
+              "block": 11423,
+              "rrpv": 2,
+              "next_request": 4855
+            },
+            {
+              "way": 4,
+              "block": 11679,
+              "rrpv": 2,
+              "next_request": 5113
+            },
+            {
+              "way": 5,
+              "block": 11935,
+              "rrpv": 2,
+              "next_request": 5371
+            },
+            {
+              "way": 6,
+              "block": 12191,
+              "rrpv": 2,
+              "next_request": 5630
+            },
+            {
+              "way": 7,
+              "block": 12447,
+              "rrpv": 2,
+              "next_request": 5888
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 196953,
+        "SRRIP+recency": 198292,
+        "SRRIP+oracle tie": 193655,
+        "MIN": 151990
+      },
+      "oracle_gap_closed": 0.0733491982296555,
+      "stats": {
+        "simTicks": 34418433000,
+        "hostSeconds": 85.34,
+        "simInsts": 30561522,
+        "system.cpu.numCycles": 34418434,
+        "system.l2cache.demandMisses::total": 199896,
+        "system.l2cache.replacements": 199748
+      },
+      "windows": [
+        {
+          "case": "npb-is-8",
+          "window": 1,
+          "requests": 100736,
+          "first_tick": 216000,
+          "last_tick": 19080016000,
+          "SRRIP": 42474,
+          "SRRIP+recency": 42702,
+          "SRRIP+oracle tie": 41882,
+          "MIN": 32528,
+          "oracle_saved_misses": 592,
+          "oracle_saved_per_1000_reads": 5.876747141041931,
+          "oracle_gap_closed": 0.05952141564448019
+        },
+        {
+          "case": "npb-is-8",
+          "window": 2,
+          "requests": 100736,
+          "first_tick": 19080093000,
+          "last_tick": 22600070000,
+          "SRRIP": 35655,
+          "SRRIP+recency": 35838,
+          "SRRIP+oracle tie": 35056,
+          "MIN": 27906,
+          "oracle_saved_misses": 599,
+          "oracle_saved_per_1000_reads": 5.946235705209657,
+          "oracle_gap_closed": 0.07730029681249194
+        },
+        {
+          "case": "npb-is-8",
+          "window": 3,
+          "requests": 100736,
+          "first_tick": 22600081000,
+          "last_tick": 26125649000,
+          "SRRIP": 35696,
+          "SRRIP+recency": 35914,
+          "SRRIP+oracle tie": 35081,
+          "MIN": 28296,
+          "oracle_saved_misses": 615,
+          "oracle_saved_per_1000_reads": 6.105066709021601,
+          "oracle_gap_closed": 0.0831081081081081
+        },
+        {
+          "case": "npb-is-8",
+          "window": 4,
+          "requests": 100736,
+          "first_tick": 26125655000,
+          "last_tick": 30070555000,
+          "SRRIP": 38431,
+          "SRRIP+recency": 38821,
+          "SRRIP+oracle tie": 37592,
+          "MIN": 29463,
+          "oracle_saved_misses": 839,
+          "oracle_saved_per_1000_reads": 8.328700762388818,
+          "oracle_gap_closed": 0.09355486173059768
+        },
+        {
+          "case": "npb-is-8",
+          "window": 5,
+          "requests": 100736,
+          "first_tick": 30070873000,
+          "last_tick": 34418320000,
+          "SRRIP": 44697,
+          "SRRIP+recency": 45017,
+          "SRRIP+oracle tie": 44044,
+          "MIN": 33797,
+          "oracle_saved_misses": 653,
+          "oracle_saved_per_1000_reads": 6.482290343074968,
+          "oracle_gap_closed": 0.059908256880733944
+        }
+      ]
+    },
+    {
+      "case": "stable-4",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 4,
+      "measurement": "whole-program",
+      "cache_bytes": 65536,
+      "requests": 138240,
+      "unique_blocks": 576,
+      "sets_accessed": 48,
+      "sets_with_more_distinct_blocks_than_ways": 48,
+      "max_distinct_blocks_in_a_set": 12,
+      "pc_known": 138240,
+      "top_pcs": [
+        [
+          "0x1000c",
+          138240
+        ]
+      ],
+      "live_tag_misses": 92256,
+      "read_outcome_disagreements": 45984,
+      "live_ties": {
+        "1": 23040,
+        "2": 28800,
+        "3": 17232,
+        "4": 22992
+      },
+      "live_tie_fraction": 0.7497393117831074,
+      "replay_ties": {
+        "1": 34512,
+        "2": 34512,
+        "3": 34512,
+        "4": 34512
+      },
+      "opportunities": {
+        "better_tie_restricted": 34512,
+        "better_tie_unrestricted": 57312,
+        "same_tie_restricted": 22992,
+        "same_tie_unrestricted": 23232
+      },
+      "examples": {
+        "better_tie_unrestricted": {
+          "request": 193,
+          "set": 64,
+          "incoming_block": 1088,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 2,
+              "next_request": 289
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 2,
+              "next_request": 337
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 2,
+              "next_request": 385
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 2,
+              "next_request": 433
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 241,
+          "set": 64,
+          "incoming_block": 1344,
+          "highest_rrpv": 3,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": 1345
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 3,
+              "next_request": 337
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 3,
+              "next_request": 385
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 3,
+              "next_request": 433
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 337,
+          "set": 64,
+          "incoming_block": 320,
+          "highest_rrpv": 3,
+          "default_way": 3,
+          "ways": [
+            {
+              "way": 0,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": 1345
+            },
+            {
+              "way": 1,
+              "block": 1344,
+              "rrpv": 2,
+              "next_request": 1393
+            },
+            {
+              "way": 2,
+              "block": 64,
+              "rrpv": 2,
+              "next_request": 577
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 3,
+              "next_request": 433
+            }
+          ]
+        },
+        "same_tie_unrestricted": {
+          "request": 433,
+          "set": 64,
+          "incoming_block": 832,
+          "highest_rrpv": 3,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 576,
+              "rrpv": 2,
+              "next_request": 673
+            },
+            {
+              "way": 1,
+              "block": 1344,
+              "rrpv": 3,
+              "next_request": 1393
+            },
+            {
+              "way": 2,
+              "block": 64,
+              "rrpv": 3,
+              "next_request": 577
+            },
+            {
+              "way": 3,
+              "block": 320,
+              "rrpv": 3,
+              "next_request": 625
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 138240,
+        "SRRIP+recency": 138240,
+        "SRRIP+oracle tie": 92256,
+        "MIN": 69264
+      },
+      "oracle_gap_closed": 0.6666666666666666,
+      "stats": {
+        "simTicks": 10471178000,
+        "hostSeconds": 11.0,
+        "simInsts": 414725,
+        "system.cpu.numCycles": 10471179,
+        "system.l2cache.demandMisses::total": 92259,
+        "system.l2cache.replacements": 92064
+      },
+      "windows": [
+        {
+          "case": "stable-4",
+          "window": 1,
+          "requests": 27648,
+          "first_tick": 118000,
+          "last_tick": 2099418000,
+          "SRRIP": 27648,
+          "SRRIP+recency": 27648,
+          "SRRIP+oracle tie": 18528,
+          "MIN": 13968,
+          "oracle_saved_misses": 9120,
+          "oracle_saved_per_1000_reads": 329.8611111111111,
+          "oracle_gap_closed": 0.6666666666666666
+        },
+        {
+          "case": "stable-4",
+          "window": 2,
+          "requests": 27648,
+          "first_tick": 2099514000,
+          "last_tick": 4192465000,
+          "SRRIP": 27648,
+          "SRRIP+recency": 27648,
+          "SRRIP+oracle tie": 18432,
+          "MIN": 13824,
+          "oracle_saved_misses": 9216,
+          "oracle_saved_per_1000_reads": 333.3333333333333,
+          "oracle_gap_closed": 0.6666666666666666
+        },
+        {
+          "case": "stable-4",
+          "window": 3,
+          "requests": 27648,
+          "first_tick": 4192561000,
+          "last_tick": 6285210000,
+          "SRRIP": 27648,
+          "SRRIP+recency": 27648,
+          "SRRIP+oracle tie": 18432,
+          "MIN": 13824,
+          "oracle_saved_misses": 9216,
+          "oracle_saved_per_1000_reads": 333.3333333333333,
+          "oracle_gap_closed": 0.6666666666666666
+        },
+        {
+          "case": "stable-4",
+          "window": 4,
+          "requests": 27648,
+          "first_tick": 6285306000,
+          "last_tick": 8378464000,
+          "SRRIP": 27648,
+          "SRRIP+recency": 27648,
+          "SRRIP+oracle tie": 18432,
+          "MIN": 13824,
+          "oracle_saved_misses": 9216,
+          "oracle_saved_per_1000_reads": 333.3333333333333,
+          "oracle_gap_closed": 0.6666666666666666
+        },
+        {
+          "case": "stable-4",
+          "window": 5,
+          "requests": 27648,
+          "first_tick": 8378560000,
+          "last_tick": 10471077000,
+          "SRRIP": 27648,
+          "SRRIP+recency": 27648,
+          "SRRIP+oracle tie": 18432,
+          "MIN": 13824,
+          "oracle_saved_misses": 9216,
+          "oracle_saved_per_1000_reads": 333.3333333333333,
+          "oracle_gap_closed": 0.6666666666666666
+        }
+      ]
+    },
+    {
+      "case": "stable-8",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 8,
+      "measurement": "whole-program",
+      "cache_bytes": 131072,
+      "requests": 138240,
+      "unique_blocks": 576,
+      "sets_accessed": 48,
+      "sets_with_more_distinct_blocks_than_ways": 48,
+      "max_distinct_blocks_in_a_set": 12,
+      "pc_known": 138240,
+      "top_pcs": [
+        [
+          "0x1000c",
+          138240
+        ]
+      ],
+      "live_tag_misses": 46272,
+      "read_outcome_disagreements": 0,
+      "live_ties": {
+        "1": 11472,
+        "2": 11472,
+        "3": 11472,
+        "4": 11472
+      },
+      "live_tie_fraction": 0.75,
+      "replay_ties": {
+        "1": 11472,
+        "2": 11472,
+        "3": 11472,
+        "4": 11472
+      },
+      "opportunities": {
+        "better_tie_restricted": 22848,
+        "better_tie_unrestricted": 11424,
+        "same_tie_restricted": 11424,
+        "same_tie_unrestricted": 192
+      },
+      "examples": {
+        "better_tie_unrestricted": {
+          "request": 769,
+          "set": 64,
+          "incoming_block": 2112,
+          "highest_rrpv": 2,
+          "default_way": 4,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 0,
+              "next_request": 865
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 0,
+              "next_request": 913
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 0,
+              "next_request": 961
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 0,
+              "next_request": 1009
+            },
+            {
+              "way": 4,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": 1345
+            },
+            {
+              "way": 5,
+              "block": 1344,
+              "rrpv": 2,
+              "next_request": 1393
+            },
+            {
+              "way": 6,
+              "block": 1600,
+              "rrpv": 2,
+              "next_request": 1633
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 2,
+              "next_request": 1681
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 817,
+          "set": 64,
+          "incoming_block": 2368,
+          "highest_rrpv": 3,
+          "default_way": 5,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 1,
+              "next_request": 865
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 1,
+              "next_request": 913
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 1,
+              "next_request": 961
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 1,
+              "next_request": 1009
+            },
+            {
+              "way": 4,
+              "block": 2112,
+              "rrpv": 2,
+              "next_request": 1921
+            },
+            {
+              "way": 5,
+              "block": 1344,
+              "rrpv": 3,
+              "next_request": 1393
+            },
+            {
+              "way": 6,
+              "block": 1600,
+              "rrpv": 3,
+              "next_request": 1633
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 3,
+              "next_request": 1681
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 1105,
+          "set": 64,
+          "incoming_block": 2880,
+          "highest_rrpv": 3,
+          "default_way": 7,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 0,
+              "next_request": 1153
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 0,
+              "next_request": 1201
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 0,
+              "next_request": 1249
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 0,
+              "next_request": 1297
+            },
+            {
+              "way": 4,
+              "block": 2112,
+              "rrpv": 2,
+              "next_request": 1921
+            },
+            {
+              "way": 5,
+              "block": 2368,
+              "rrpv": 2,
+              "next_request": 1969
+            },
+            {
+              "way": 6,
+              "block": 2624,
+              "rrpv": 2,
+              "next_request": 2209
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 3,
+              "next_request": 1681
+            }
+          ]
+        },
+        "same_tie_unrestricted": {
+          "request": 137857,
+          "set": 64,
+          "incoming_block": 2112,
+          "highest_rrpv": 2,
+          "default_way": 4,
+          "ways": [
+            {
+              "way": 0,
+              "block": 64,
+              "rrpv": 0,
+              "next_request": 137953
+            },
+            {
+              "way": 1,
+              "block": 320,
+              "rrpv": 0,
+              "next_request": 138001
+            },
+            {
+              "way": 2,
+              "block": 576,
+              "rrpv": 0,
+              "next_request": 138049
+            },
+            {
+              "way": 3,
+              "block": 832,
+              "rrpv": 0,
+              "next_request": 138097
+            },
+            {
+              "way": 4,
+              "block": 1088,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 5,
+              "block": 1344,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 6,
+              "block": 1600,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 7,
+              "block": 1856,
+              "rrpv": 2,
+              "next_request": null
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 46272,
+        "SRRIP+recency": 46272,
+        "SRRIP+oracle tie": 46272,
+        "MIN": 26688
+      },
+      "oracle_gap_closed": 0.0,
+      "stats": {
+        "simTicks": 7114920000,
+        "hostSeconds": 8.06,
+        "simInsts": 414725,
+        "system.cpu.numCycles": 7114921,
+        "system.l2cache.demandMisses::total": 46275,
+        "system.l2cache.replacements": 45888
+      },
+      "windows": [
+        {
+          "case": "stable-8",
+          "window": 1,
+          "requests": 27648,
+          "first_tick": 118000,
+          "last_tick": 1433993000,
+          "SRRIP": 9408,
+          "SRRIP+recency": 9408,
+          "SRRIP+oracle tie": 9408,
+          "MIN": 5568,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": 0.0
+        },
+        {
+          "case": "stable-8",
+          "window": 2,
+          "requests": 27648,
+          "first_tick": 1434089000,
+          "last_tick": 2853998000,
+          "SRRIP": 9216,
+          "SRRIP+recency": 9216,
+          "SRRIP+oracle tie": 9216,
+          "MIN": 5280,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": 0.0
+        },
+        {
+          "case": "stable-8",
+          "window": 3,
+          "requests": 27648,
+          "first_tick": 2854094000,
+          "last_tick": 4274580000,
+          "SRRIP": 9216,
+          "SRRIP+recency": 9216,
+          "SRRIP+oracle tie": 9216,
+          "MIN": 5280,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": 0.0
+        },
+        {
+          "case": "stable-8",
+          "window": 4,
+          "requests": 27648,
+          "first_tick": 4274676000,
+          "last_tick": 5694237000,
+          "SRRIP": 9216,
+          "SRRIP+recency": 9216,
+          "SRRIP+oracle tie": 9216,
+          "MIN": 5232,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": 0.0
+        },
+        {
+          "case": "stable-8",
+          "window": 5,
+          "requests": 27648,
+          "first_tick": 5694333000,
+          "last_tick": 7114819000,
+          "SRRIP": 9216,
+          "SRRIP+recency": 9216,
+          "SRRIP+oracle tie": 9216,
+          "MIN": 5328,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": 0.0
+        }
+      ]
+    },
+    {
+      "case": "stream-8",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 8,
+      "measurement": "whole-program",
+      "cache_bytes": 131072,
+      "requests": 463007,
+      "unique_blocks": 37828,
+      "sets_accessed": 256,
+      "sets_with_more_distinct_blocks_than_ways": 256,
+      "max_distinct_blocks_in_a_set": 151,
+      "pc_known": 463007,
+      "top_pcs": [
+        [
+          "0x1082c",
+          37503
+        ],
+        [
+          "0x10890",
+          37503
+        ],
+        [
+          "0x108d4",
+          37503
+        ],
+        [
+          "0x10836",
+          37500
+        ],
+        [
+          "0x10882",
+          37500
+        ]
+      ],
+      "live_tag_misses": 462978,
+      "read_outcome_disagreements": 0,
+      "live_ties": {
+        "1": 107672,
+        "2": 98714,
+        "3": 85272,
+        "4": 67505,
+        "5": 47556,
+        "6": 30774,
+        "7": 17343,
+        "8": 7515
+      },
+      "live_tie_fraction": 0.7671206507610019,
+      "replay_ties": {
+        "1": 57498,
+        "2": 57529,
+        "3": 57560,
+        "4": 57607,
+        "5": 57646,
+        "6": 57675,
+        "7": 57704,
+        "8": 57711
+      },
+      "opportunities": {
+        "better_tie_restricted": 286650,
+        "better_tie_unrestricted": 72222,
+        "same_tie_restricted": 64855,
+        "same_tie_unrestricted": 37203
+      },
+      "examples": {
+        "same_tie_unrestricted": {
+          "request": 1469,
+          "set": 2,
+          "incoming_block": 32258,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 6658,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 2,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 4610,
+              "rrpv": 2,
+              "next_request": 425379
+            },
+            {
+              "way": 3,
+              "block": 19202,
+              "rrpv": 2,
+              "next_request": 75395
+            },
+            {
+              "way": 4,
+              "block": 31746,
+              "rrpv": 2,
+              "next_request": 37911
+            },
+            {
+              "way": 5,
+              "block": 19458,
+              "rrpv": 2,
+              "next_request": 75907
+            },
+            {
+              "way": 6,
+              "block": 32002,
+              "rrpv": 2,
+              "next_request": 38167
+            },
+            {
+              "way": 7,
+              "block": 19714,
+              "rrpv": 2,
+              "next_request": 76419
+            }
+          ]
+        },
+        "better_tie_unrestricted": {
+          "request": 1651,
+          "set": 93,
+          "incoming_block": 32349,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 44637,
+              "rrpv": 2,
+              "next_request": 37816
+            },
+            {
+              "way": 1,
+              "block": 6493,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 4445,
+              "rrpv": 2,
+              "next_request": 425385
+            },
+            {
+              "way": 3,
+              "block": 19293,
+              "rrpv": 2,
+              "next_request": 75577
+            },
+            {
+              "way": 4,
+              "block": 31837,
+              "rrpv": 2,
+              "next_request": 38002
+            },
+            {
+              "way": 5,
+              "block": 19549,
+              "rrpv": 2,
+              "next_request": 76089
+            },
+            {
+              "way": 6,
+              "block": 32093,
+              "rrpv": 2,
+              "next_request": 38258
+            },
+            {
+              "way": 7,
+              "block": 19805,
+              "rrpv": 2,
+              "next_request": 76601
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 1837,
+          "set": 186,
+          "incoming_block": 32442,
+          "highest_rrpv": 3,
+          "default_way": 2,
+          "ways": [
+            {
+              "way": 0,
+              "block": 19898,
+              "rrpv": 2,
+              "next_request": 76787
+            },
+            {
+              "way": 1,
+              "block": 6586,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 2,
+              "block": 4282,
+              "rrpv": 3,
+              "next_request": 50394
+            },
+            {
+              "way": 3,
+              "block": 31674,
+              "rrpv": 3,
+              "next_request": 37839
+            },
+            {
+              "way": 4,
+              "block": 19386,
+              "rrpv": 3,
+              "next_request": 75763
+            },
+            {
+              "way": 5,
+              "block": 31930,
+              "rrpv": 3,
+              "next_request": 38095
+            },
+            {
+              "way": 6,
+              "block": 19642,
+              "rrpv": 3,
+              "next_request": 76275
+            },
+            {
+              "way": 7,
+              "block": 32186,
+              "rrpv": 3,
+              "next_request": 38351
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 1934,
+          "set": 22,
+          "incoming_block": 19990,
+          "highest_rrpv": 2,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 6422,
+              "rrpv": 1,
+              "next_request": 425359
+            },
+            {
+              "way": 1,
+              "block": 44566,
+              "rrpv": 2,
+              "next_request": 425357
+            },
+            {
+              "way": 2,
+              "block": 19222,
+              "rrpv": 2,
+              "next_request": 75435
+            },
+            {
+              "way": 3,
+              "block": 31766,
+              "rrpv": 2,
+              "next_request": 37931
+            },
+            {
+              "way": 4,
+              "block": 19478,
+              "rrpv": 2,
+              "next_request": 75947
+            },
+            {
+              "way": 5,
+              "block": 32022,
+              "rrpv": 2,
+              "next_request": 38187
+            },
+            {
+              "way": 6,
+              "block": 19734,
+              "rrpv": 2,
+              "next_request": 76459
+            },
+            {
+              "way": 7,
+              "block": 32278,
+              "rrpv": 2,
+              "next_request": 38443
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 462978,
+        "SRRIP+recency": 462978,
+        "SRRIP+oracle tie": 462978,
+        "MIN": 436312
+      },
+      "oracle_gap_closed": 0.0,
+      "stats": {
+        "simTicks": 15136248000,
+        "hostSeconds": 54.31,
+        "simInsts": 10544531,
+        "system.cpu.numCycles": 15136249,
+        "system.l2cache.demandMisses::total": 463698,
+        "system.l2cache.replacements": 462351
+      },
+      "windows": [
+        {
+          "case": "stream-8",
+          "window": 1,
+          "requests": 92601,
+          "first_tick": 121000,
+          "last_tick": 4379550000,
+          "SRRIP": 92580,
+          "SRRIP+recency": 92580,
+          "SRRIP+oracle tie": 92580,
+          "MIN": 87203,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": 0.0
+        },
+        {
+          "case": "stream-8",
+          "window": 2,
+          "requests": 92601,
+          "first_tick": 4379563000,
+          "last_tick": 6922747000,
+          "SRRIP": 92601,
+          "SRRIP+recency": 92601,
+          "SRRIP+oracle tie": 92601,
+          "MIN": 87225,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": 0.0
+        },
+        {
+          "case": "stream-8",
+          "window": 3,
+          "requests": 92602,
+          "first_tick": 6922817000,
+          "last_tick": 9492099000,
+          "SRRIP": 92602,
+          "SRRIP+recency": 92602,
+          "SRRIP+oracle tie": 92602,
+          "MIN": 87226,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": 0.0
+        },
+        {
+          "case": "stream-8",
+          "window": 4,
+          "requests": 92601,
+          "first_tick": 9492104000,
+          "last_tick": 12068151000,
+          "SRRIP": 92601,
+          "SRRIP+recency": 92601,
+          "SRRIP+oracle tie": 92601,
+          "MIN": 87225,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": 0.0
+        },
+        {
+          "case": "stream-8",
+          "window": 5,
+          "requests": 92602,
+          "first_tick": 12068160000,
+          "last_tick": 15136135000,
+          "SRRIP": 92594,
+          "SRRIP+recency": 92594,
+          "SRRIP+oracle tie": 92594,
+          "MIN": 87433,
+          "oracle_saved_misses": 0,
+          "oracle_saved_per_1000_reads": 0.0,
+          "oracle_gap_closed": 0.0
+        }
+      ]
+    },
+    {
+      "case": "zstd-source-8",
+      "block_size": 64,
+      "sets": 256,
+      "ways": 8,
+      "measurement": "roi",
+      "cache_bytes": 131072,
+      "requests": 91073,
+      "unique_blocks": 18807,
+      "sets_accessed": 256,
+      "sets_with_more_distinct_blocks_than_ways": 256,
+      "max_distinct_blocks_in_a_set": 77,
+      "pc_known": 91073,
+      "top_pcs": [
+        [
+          "0x32800",
+          13786
+        ],
+        [
+          "0x10b210",
+          11059
+        ],
+        [
+          "0x32934",
+          9871
+        ],
+        [
+          "0x364e0",
+          6514
+        ],
+        [
+          "0x327cc",
+          6209
+        ]
+      ],
+      "live_tag_misses": 59476,
+      "read_outcome_disagreements": 1971,
+      "live_ties": {
+        "1": 17960,
+        "2": 15270,
+        "3": 12042,
+        "4": 8408,
+        "5": 5180,
+        "6": 2786,
+        "7": 1502,
+        "8": 715
+      },
+      "live_tie_fraction": 0.7187729984498066,
+      "replay_ties": {
+        "1": 9756,
+        "2": 9426,
+        "3": 9064,
+        "4": 8529,
+        "5": 7623,
+        "6": 6083,
+        "7": 4172,
+        "8": 2322
+      },
+      "opportunities": {
+        "better_tie_restricted": 7878,
+        "better_tie_unrestricted": 20084,
+        "same_tie_restricted": 10456,
+        "same_tie_unrestricted": 18557
+      },
+      "examples": {
+        "same_tie_unrestricted": {
+          "request": 1634,
+          "set": 167,
+          "incoming_block": 31911,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 20647,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 24487,
+              "rrpv": 2,
+              "next_request": 40350
+            },
+            {
+              "way": 2,
+              "block": 30375,
+              "rrpv": 2,
+              "next_request": 19226
+            },
+            {
+              "way": 3,
+              "block": 30631,
+              "rrpv": 2,
+              "next_request": 81486
+            },
+            {
+              "way": 4,
+              "block": 30887,
+              "rrpv": 2,
+              "next_request": 11293
+            },
+            {
+              "way": 5,
+              "block": 31143,
+              "rrpv": 2,
+              "next_request": 33289
+            },
+            {
+              "way": 6,
+              "block": 31399,
+              "rrpv": 2,
+              "next_request": 20730
+            },
+            {
+              "way": 7,
+              "block": 31655,
+              "rrpv": 2,
+              "next_request": 26403
+            }
+          ]
+        },
+        "better_tie_unrestricted": {
+          "request": 1702,
+          "set": 240,
+          "incoming_block": 31984,
+          "highest_rrpv": 2,
+          "default_way": 0,
+          "ways": [
+            {
+              "way": 0,
+              "block": 24048,
+              "rrpv": 2,
+              "next_request": 11233
+            },
+            {
+              "way": 1,
+              "block": 30192,
+              "rrpv": 2,
+              "next_request": 28336
+            },
+            {
+              "way": 2,
+              "block": 30448,
+              "rrpv": 2,
+              "next_request": 46012
+            },
+            {
+              "way": 3,
+              "block": 30704,
+              "rrpv": 2,
+              "next_request": 15276
+            },
+            {
+              "way": 4,
+              "block": 30960,
+              "rrpv": 2,
+              "next_request": 36019
+            },
+            {
+              "way": 5,
+              "block": 31216,
+              "rrpv": 2,
+              "next_request": 17436
+            },
+            {
+              "way": 6,
+              "block": 31472,
+              "rrpv": 2,
+              "next_request": 20787
+            },
+            {
+              "way": 7,
+              "block": 31728,
+              "rrpv": 2,
+              "next_request": 56239
+            }
+          ]
+        },
+        "better_tie_restricted": {
+          "request": 1943,
+          "set": 7,
+          "incoming_block": 32263,
+          "highest_rrpv": 3,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 32007,
+              "rrpv": 2,
+              "next_request": 84216
+            },
+            {
+              "way": 1,
+              "block": 30215,
+              "rrpv": 3,
+              "next_request": 11731
+            },
+            {
+              "way": 2,
+              "block": 30471,
+              "rrpv": 3,
+              "next_request": 51158
+            },
+            {
+              "way": 3,
+              "block": 30727,
+              "rrpv": 3,
+              "next_request": 60199
+            },
+            {
+              "way": 4,
+              "block": 30983,
+              "rrpv": 3,
+              "next_request": 46892
+            },
+            {
+              "way": 5,
+              "block": 31239,
+              "rrpv": 3,
+              "next_request": 63820
+            },
+            {
+              "way": 6,
+              "block": 31495,
+              "rrpv": 3,
+              "next_request": 23692
+            },
+            {
+              "way": 7,
+              "block": 31751,
+              "rrpv": 3,
+              "next_request": 26496
+            }
+          ]
+        },
+        "same_tie_restricted": {
+          "request": 2133,
+          "set": 219,
+          "incoming_block": 32475,
+          "highest_rrpv": 3,
+          "default_way": 1,
+          "ways": [
+            {
+              "way": 0,
+              "block": 32219,
+              "rrpv": 2,
+              "next_request": null
+            },
+            {
+              "way": 1,
+              "block": 30427,
+              "rrpv": 3,
+              "next_request": 68236
+            },
+            {
+              "way": 2,
+              "block": 30683,
+              "rrpv": 3,
+              "next_request": 26825
+            },
+            {
+              "way": 3,
+              "block": 30939,
+              "rrpv": 3,
+              "next_request": 11508
+            },
+            {
+              "way": 4,
+              "block": 31195,
+              "rrpv": 3,
+              "next_request": 31242
+            },
+            {
+              "way": 5,
+              "block": 31451,
+              "rrpv": 3,
+              "next_request": 66800
+            },
+            {
+              "way": 6,
+              "block": 31707,
+              "rrpv": 3,
+              "next_request": 28799
+            },
+            {
+              "way": 7,
+              "block": 31963,
+              "rrpv": 3,
+              "next_request": 15194
+            }
+          ]
+        }
+      },
+      "misses": {
+        "SRRIP": 59023,
+        "SRRIP+recency": 59094,
+        "SRRIP+oracle tie": 56104,
+        "MIN": 44670
+      },
+      "oracle_gap_closed": 0.203372117327388,
+      "stats": {
+        "simTicks": 6191792000,
+        "hostSeconds": 28.6,
+        "simInsts": 10145970,
+        "system.cpu.numCycles": 6191793,
+        "system.l2cache.demandMisses::total": 61343,
+        "system.l2cache.replacements": 63863
+      },
+      "windows": [
+        {
+          "case": "zstd-source-8",
+          "window": 1,
+          "requests": 18214,
+          "first_tick": 165209000,
+          "last_tick": 969862000,
+          "SRRIP": 15893,
+          "SRRIP+recency": 15893,
+          "SRRIP+oracle tie": 15512,
+          "MIN": 13991,
+          "oracle_saved_misses": 381,
+          "oracle_saved_per_1000_reads": 20.917975183924455,
+          "oracle_gap_closed": 0.20031545741324921
+        },
+        {
+          "case": "zstd-source-8",
+          "window": 2,
+          "requests": 18215,
+          "first_tick": 969877000,
+          "last_tick": 2164778000,
+          "SRRIP": 10486,
+          "SRRIP+recency": 10538,
+          "SRRIP+oracle tie": 9822,
+          "MIN": 7335,
+          "oracle_saved_misses": 664,
+          "oracle_saved_per_1000_reads": 36.45347241284656,
+          "oracle_gap_closed": 0.21072675341161537
+        },
+        {
+          "case": "zstd-source-8",
+          "window": 3,
+          "requests": 18214,
+          "first_tick": 2164779000,
+          "last_tick": 3597639000,
+          "SRRIP": 11107,
+          "SRRIP+recency": 11105,
+          "SRRIP+oracle tie": 10598,
+          "MIN": 8021,
+          "oracle_saved_misses": 509,
+          "oracle_saved_per_1000_reads": 27.94553640057099,
+          "oracle_gap_closed": 0.16493843162670124
+        },
+        {
+          "case": "zstd-source-8",
+          "window": 4,
+          "requests": 18215,
+          "first_tick": 3597666000,
+          "last_tick": 4754568000,
+          "SRRIP": 10818,
+          "SRRIP+recency": 10856,
+          "SRRIP+oracle tie": 10086,
+          "MIN": 7497,
+          "oracle_saved_misses": 732,
+          "oracle_saved_per_1000_reads": 40.18665934669229,
+          "oracle_gap_closed": 0.2204155374887082
+        },
+        {
+          "case": "zstd-source-8",
+          "window": 5,
+          "requests": 18215,
+          "first_tick": 4754689000,
+          "last_tick": 6356465000,
+          "SRRIP": 10719,
+          "SRRIP+recency": 10702,
+          "SRRIP+oracle tie": 10086,
+          "MIN": 7826,
+          "oracle_saved_misses": 633,
+          "oracle_saved_per_1000_reads": 34.75157836947571,
+          "oracle_gap_closed": 0.2188040096785344
+        }
+      ]
+    }
+  ],
+  "real_screening": [
+    {
+      "case": "gapbs-pr-email-8",
+      "measurement": "roi",
+      "workload_type": "published",
+      "trace_reads": 40312,
+      "actual_full_set_victims": 11726,
+      "actual_tie_fraction": 0.7520893740405936,
+      "sets_with_more_distinct_blocks_than_ways": 98,
+      "srrip_misses": 12036,
+      "recency_tie_misses": 12071,
+      "oracle_tie_misses": 3276,
+      "min_misses": 3262,
+      "oracle_saved_misses": 8760,
+      "oracle_reduction_pct": 72.78165503489531,
+      "oracle_saved_per_1000_reads": 217.30502083746777,
+      "oracle_gap_closed_pct": 99.84043765671301,
+      "middle_60pct_saved_misses": 5558,
+      "middle_60pct_reduction_pct": 86.64068589243959
+    },
+    {
+      "case": "gapbs-bfs-gnutella-8",
+      "measurement": "roi",
+      "workload_type": "published",
+      "trace_reads": 13227,
+      "actual_full_set_victims": 6556,
+      "actual_tie_fraction": 0.7169005491153142,
+      "sets_with_more_distinct_blocks_than_ways": 256,
+      "srrip_misses": 6603,
+      "recency_tie_misses": 6628,
+      "oracle_tie_misses": 4691,
+      "min_misses": 4301,
+      "oracle_saved_misses": 1912,
+      "oracle_reduction_pct": 28.95653490837498,
+      "oracle_saved_per_1000_reads": 144.55280864897557,
+      "oracle_gap_closed_pct": 83.05821025195482,
+      "middle_60pct_saved_misses": 1837,
+      "middle_60pct_reduction_pct": 46.51810584958217
+    },
+    {
+      "case": "gapbs-cc-gnutella-8",
+      "measurement": "roi",
+      "workload_type": "published",
+      "trace_reads": 15715,
+      "actual_full_set_victims": 7596,
+      "actual_tie_fraction": 0.7022116903633491,
+      "sets_with_more_distinct_blocks_than_ways": 256,
+      "srrip_misses": 7752,
+      "recency_tie_misses": 7753,
+      "oracle_tie_misses": 5927,
+      "min_misses": 5164,
+      "oracle_saved_misses": 1825,
+      "oracle_reduction_pct": 23.54231166150671,
+      "oracle_saved_per_1000_reads": 116.13108495068406,
+      "oracle_gap_closed_pct": 70.5177743431221,
+      "middle_60pct_saved_misses": 1727,
+      "middle_60pct_reduction_pct": 43.65520728008089
+    },
+    {
+      "case": "gapbs-pr-gnutella-8",
+      "measurement": "roi",
+      "workload_type": "published",
+      "trace_reads": 65731,
+      "actual_full_set_victims": 24147,
+      "actual_tie_fraction": 0.6930053422785439,
+      "sets_with_more_distinct_blocks_than_ways": 256,
+      "srrip_misses": 24195,
+      "recency_tie_misses": 24212,
+      "oracle_tie_misses": 21889,
+      "min_misses": 14152,
+      "oracle_saved_misses": 2306,
+      "oracle_reduction_pct": 9.530894812977888,
+      "oracle_saved_per_1000_reads": 35.082381220428715,
+      "oracle_gap_closed_pct": 22.96126655381858,
+      "middle_60pct_saved_misses": 1344,
+      "middle_60pct_reduction_pct": 9.658641753503414
+    },
+    {
+      "case": "zstd-source-8",
+      "measurement": "roi",
+      "workload_type": "published",
+      "trace_reads": 91073,
+      "actual_full_set_victims": 63863,
+      "actual_tie_fraction": 0.7187729984498066,
+      "sets_with_more_distinct_blocks_than_ways": 256,
+      "srrip_misses": 59023,
+      "recency_tie_misses": 59094,
+      "oracle_tie_misses": 56104,
+      "min_misses": 44670,
+      "oracle_saved_misses": 2919,
+      "oracle_reduction_pct": 4.945529708757603,
+      "oracle_saved_per_1000_reads": 32.05121166536734,
+      "oracle_gap_closed_pct": 20.3372117327388,
+      "middle_60pct_saved_misses": 1905,
+      "middle_60pct_reduction_pct": 5.877634136558576
+    },
+    {
+      "case": "npb-is-8",
+      "measurement": "whole-program",
+      "workload_type": "published",
+      "trace_reads": 503680,
+      "actual_full_set_victims": 199748,
+      "actual_tie_fraction": 0.7011684722750666,
+      "sets_with_more_distinct_blocks_than_ways": 256,
+      "srrip_misses": 196953,
+      "recency_tie_misses": 198292,
+      "oracle_tie_misses": 193655,
+      "min_misses": 151990,
+      "oracle_saved_misses": 3298,
+      "oracle_reduction_pct": 1.6745111777936867,
+      "oracle_saved_per_1000_reads": 6.547808132147395,
+      "oracle_gap_closed_pct": 7.334919822965549,
+      "middle_60pct_saved_misses": 2053,
+      "middle_60pct_reduction_pct": 1.8700697746442951
+    },
+    {
+      "case": "embench-ud-8",
+      "measurement": "whole-program",
+      "workload_type": "published",
+      "trace_reads": 237,
+      "actual_full_set_victims": 0,
+      "actual_tie_fraction": null,
+      "sets_with_more_distinct_blocks_than_ways": 0,
+      "srrip_misses": 229,
+      "recency_tie_misses": 229,
+      "oracle_tie_misses": 229,
+      "min_misses": 229,
+      "oracle_saved_misses": 0,
+      "oracle_reduction_pct": 0.0,
+      "oracle_saved_per_1000_reads": 0.0,
+      "oracle_gap_closed_pct": null,
+      "middle_60pct_saved_misses": 0,
+      "middle_60pct_reduction_pct": 0.0
+    },
+    {
+      "case": "stream-8",
+      "measurement": "whole-program",
+      "workload_type": "published",
+      "trace_reads": 463007,
+      "actual_full_set_victims": 462351,
+      "actual_tie_fraction": 0.7671206507610019,
+      "sets_with_more_distinct_blocks_than_ways": 256,
+      "srrip_misses": 462978,
+      "recency_tie_misses": 462978,
+      "oracle_tie_misses": 462978,
+      "min_misses": 436312,
+      "oracle_saved_misses": 0,
+      "oracle_reduction_pct": 0.0,
+      "oracle_saved_per_1000_reads": 0.0,
+      "oracle_gap_closed_pct": 0.0,
+      "middle_60pct_saved_misses": 0,
+      "middle_60pct_reduction_pct": 0.0
+    }
+  ]
+}

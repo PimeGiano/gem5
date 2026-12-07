@@ -1,4 +1,4 @@
-"""Run the first-report experiments in a classic, single-core RV64 system."""
+"""Run the L2 replacement experiments in a classic, single-core RV64 system."""
 
 import argparse
 import sys
@@ -28,11 +28,15 @@ from caches import L1DCache, L1ICache, L2Cache
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--ways", type=int, choices=(4, 8), default=8)
+parser.add_argument("--policy", choices=("srrip", "recency", "prediction"),
+                    default="srrip")
+parser.add_argument("--roi", action="store_true", help="Measure one m5 work item")
 parser.add_argument("binary", type=Path)
+parser.add_argument("program_args", nargs=argparse.REMAINDER)
 args = parser.parse_args()
 binary = str(args.binary.resolve())
 
-system = System(cache_line_size=64, mem_mode="timing")
+system = System(cache_line_size=64, mem_mode="timing", exit_on_work_items=args.roi)
 system.clk_domain = SrcClockDomain(clock="1GHz", voltage_domain=VoltageDomain())
 system.mem_ranges = [AddrRange("512MiB")]
 system.cpu = RiscvO3CPU()
@@ -50,7 +54,15 @@ system.l2cache.assoc = args.ways
 # Keep 256 sets and the same address-to-set mapping at both associativities.
 system.l2cache.size = f"{16 * args.ways}KiB"
 system.l2cache.prefetcher = NULL
-system.l2cache.replacement_policy = RRIPRP(num_bits=2, hit_priority=False)
+if args.policy == "srrip":
+    system.l2cache.replacement_policy = RRIPRP(num_bits=2, hit_priority=False)
+else:
+    from m5.objects import ReuseTieRRIPRP
+
+    system.l2cache.replacement_policy = ReuseTieRRIPRP(
+        num_bits=2, hit_priority=False, block_size=system.cache_line_size,
+        use_recency=args.policy == "recency",
+    )
 system.l2cache.connectCPUSideBus(system.l2bus)
 
 system.membus = SystemXBar()
@@ -60,11 +72,25 @@ system.mem_ctrl.port = system.membus.mem_side_ports
 system.system_port = system.membus.cpu_side_ports
 system.cpu.createInterruptController()
 system.workload = SEWorkload.init_compatible(binary)
-system.cpu.workload = Process(cmd=[binary])
+system.cpu.workload = Process(cmd=[binary, *args.program_args])
 system.cpu.createThreads()
 
 root = Root(full_system=False, system=system)
 m5.instantiate()
+if args.roi:
+    m5.trace.disable()
+    begin = m5.simulate()
+    if begin.getCause() != "workbegin":
+        raise RuntimeError(f"Expected workbegin, got {begin.getCause()}")
+    print(f"FinalLab ROI begin @ tick {m5.curTick()}", flush=True)
+    m5.stats.reset()
+    m5.trace.enable()
+    end = m5.simulate()
+    m5.trace.disable()
+    if end.getCause() != "workend":
+        raise RuntimeError(f"Expected workend, got {end.getCause()}")
+    print(f"FinalLab ROI end @ tick {m5.curTick()}", flush=True)
+    m5.stats.dump(message="FinalLabROI")
 event = m5.simulate()
 print(f"Exiting @ tick {m5.curTick()} because {event.getCause()}", flush=True)
 raise SystemExit(event.getCode())

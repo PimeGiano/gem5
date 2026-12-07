@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="507" viewBox="0 0 1050 507" role="img">
+<title>Which published workloads benefit from a better tie break?</title>
+<rect x="0.00" y="0.00" width="1050.00" height="507.00" fill="#ffffff"/>
+<text x="30.00" y="40.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700">Which published workloads benefit from a better tie break?</text>
+<text x="30.00" y="65.00" fill="#506472" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Fixed L2 read stream | misses saved per 1,000 reads | all screened inputs</text>
+<line x1="256.25" y1="90.00" x2="256.25" y2="447.00" stroke="#627787" stroke-width="1"/>
+<text x="191.00" y="121.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">PR / Email</text>
+<rect x="256.25" y="106.00" width="512.50" height="20.00" fill="#14796e"/>
+<text x="838.00" y="121.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">+217.31 / 1k  (+8,760)</text>
+<text x="191.00" y="165.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">BFS / Gnutella</text>
+<rect x="256.25" y="150.00" width="340.92" height="20.00" fill="#14796e"/>
+<text x="838.00" y="165.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">+144.55 / 1k  (+1,912)</text>
+<text x="191.00" y="209.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">CC / Gnutella</text>
+<rect x="256.25" y="194.00" width="273.89" height="20.00" fill="#14796e"/>
+<text x="838.00" y="209.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">+116.13 / 1k  (+1,825)</text>
+<text x="191.00" y="253.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">PR / Gnutella</text>
+<rect x="256.25" y="238.00" width="82.74" height="20.00" fill="#14796e"/>
+<text x="838.00" y="253.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">+35.08 / 1k  (+2,306)</text>
+<text x="191.00" y="297.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Zstandard</text>
+<rect x="256.25" y="282.00" width="75.59" height="20.00" fill="#14796e"/>
+<text x="838.00" y="297.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">+32.05 / 1k  (+2,919)</text>
+<text x="191.00" y="341.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">NPB IS</text>
+<rect x="256.25" y="326.00" width="15.44" height="20.00" fill="#14796e"/>
+<text x="838.00" y="341.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">+6.55 / 1k  (+3,298)</text>
+<text x="191.00" y="385.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Embench UD</text>
+<rect x="256.25" y="370.00" width="1.00" height="20.00" fill="#14796e"/>
+<text x="838.00" y="385.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">+0.00 / 1k  (+0)</text>
+<text x="191.00" y="429.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">STREAM</text>
+<rect x="256.25" y="414.00" width="1.00" height="20.00" fill="#14796e"/>
+<text x="838.00" y="429.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">+0.00 / 1k  (+0)</text>
+<text x="205.00" y="469.00" fill="#506472" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">(SRRIP misses − oracle-tie misses) ÷ captured reads × 1,000</text>
+</svg>

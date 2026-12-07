@@ -1,0 +1,39 @@
+{
+  "pagerank_email": {
+    "case": "gapbs-pr-email-8",
+    "read_tag_checks": 40312,
+    "full_set_victim_checks": 11726,
+    "clean_evict_lookups": 35881,
+    "clean_evict_tag_hits": 35816,
+    "first_clean_evict_hit": "15482632000: system.l2cache: access for CleanEvict [6b240:6b27f] hit state: 6 (E) writable: 1 readable: 1 dirty: 0 prefetched: 0 | tag: 0x1a secure: 0 valid: 1 | set: 0xc9 way: 0x1"
+  },
+  "stable_4": {
+    "fills": 2219,
+    "clean_evict_tag_hits": 1632,
+    "full_set_victim_samples": 2024,
+    "with_clean_touch_tuple_mismatches": 0,
+    "without_clean_touch_tuple_mismatches": 1256,
+    "first_difference": {
+      "event": "19311000: system.l2cache.replacement_policy: FinalLabVictim set=64 way=2 rrpv=2 ties=2",
+      "ways_block_addresses": [
+        "0x1000",
+        "0x5000",
+        "0x9000",
+        "0xd000"
+      ],
+      "rrpv_with_clean_touch": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "rrpv_without_clean_touch": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "without_clean_touch_way": 0
+    }
+  }
+}
