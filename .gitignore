@@ -38,3 +38,4 @@ configs/dram/lowp_sweep.cfg
 .vscode
 typings
 .DS_Store
+/home/yizhanzhu/gem5/final_lab/round2/runs/recency
