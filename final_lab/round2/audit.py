@@ -6,7 +6,7 @@ import gzip
 import json
 from pathlib import Path
 
-from analyze import MODES, ONLINE, PREDICTION, READ_RE, ROUND, decision_record
+from analyze import BASELINE, ONLINE, PREDICTION, READ_RE, ROUND, decision_record
 from microbench import GROUPS, PATTERNS, ROUNDS
 
 
@@ -61,7 +61,7 @@ def main():
     result = {
         "stable4": {
             mode: audit_trace(args.runs / mode / "stable-4" / "trace.log.gz", mode)
-            for mode in MODES
+            for mode in (BASELINE, PREDICTION)
         },
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)

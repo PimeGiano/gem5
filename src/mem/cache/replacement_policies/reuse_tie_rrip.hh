@@ -14,7 +14,7 @@ struct ReuseTieRRIPRPParams;
 namespace replacement_policy
 {
 
-/** Break only ties among full-set RRIP eviction candidates. */
+/** Share one reuse-time predictor across unrestricted and RRIP selection. */
 class ReuseTieRRIP : public BRRIP
 {
   private:
@@ -46,6 +46,7 @@ class ReuseTieRRIP : public BRRIP
 
     const unsigned blockSize;
     const bool useRecency;
+    const bool pureEta;
     std::vector<History> history;
     std::vector<Prediction> predictions;
     uint64_t readOrdinal = 0;
@@ -54,6 +55,8 @@ class ReuseTieRRIP : public BRRIP
     Addr blockNumber(PacketPtr pkt) const;
     const History *historyFor(PacketPtr pkt) const;
     Prediction &predictionFor(Addr pc);
+    ReplaceableEntry *getPureVictim(const ReplacementCandidates &candidates)
+        const;
 
   public:
     explicit ReuseTieRRIP(const ReuseTieRRIPRPParams &p);

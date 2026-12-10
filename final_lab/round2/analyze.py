@@ -16,8 +16,13 @@ sys.path.insert(0, str(ROUND.parent))
 from trace_io import READ_RE, VICTIM_RE, stats, write_csv
 from experiment import CASES, verify_console
 
-BASELINE, RECENCY, PREDICTION = "srrip", "recency", "prediction"
-MODES = (BASELINE, RECENCY, PREDICTION)
+BASELINE, PREDICTION = "srrip", "prediction"
+PURE = "pure-eta"
+MODES = (BASELINE, PURE, PREDICTION)
+PURE_EVENT = re.compile(
+    r"^\s*\d+: system\.l2cache\.replacement_policy: FinalLabPure "
+    r"set=(\d+) ways=(\d+) usable=(\d+) lru=(\d+) way=(\d+)$"
+)
 ONLINE = re.compile(
     r"^\s*(\d+): system\.l2cache\.replacement_policy: FinalLabOnline "
     r"ordinal=(\d+) set=(\d+) ties=(\d+) usable=(\d+) "
@@ -75,6 +80,7 @@ def collect_trace(path, ways, mode, roi):
     decisions = []
     pending = None
     start_ordinal = None if roi else 0
+    pure = Counter()
     with gzip.open(path, "rt") as trace:
         for line in trace:
             match = READ_RE.match(line)
@@ -85,11 +91,21 @@ def collect_trace(path, ways, mode, roi):
                 tag_misses += hit == "0"
             elif (match := VICTIM_RE.match(line)):
                 set_id, way, _, tied = map(int, match.groups())
-                if not 1 <= tied <= ways or pending is not None:
+                if mode == PURE or not 1 <= tied <= ways or pending is not None:
                     raise ValueError(f"Inconsistent victim annotation in {path}")
                 ties[tied] += 1
                 if mode != BASELINE and tied > 1:
                     pending = (set_id, way, tied)
+            elif match := PURE_EVENT.match(line):
+                _, candidates, usable, lru, chosen = map(int, match.groups())
+                if (mode != PURE or candidates != ways or not 0 <= usable <= ways
+                        or not 0 <= lru < ways or not 0 <= chosen < ways
+                        or (usable < 2 and lru != chosen)):
+                    raise ValueError(f"Invalid pure ETA decision in {path}: {line}")
+                pure["full_set"] += 1
+                if usable >= 2:
+                    pure["eligible"] += 1
+                    pure["changed"] += lru != chosen
             elif "FinalLabOnline" in line:
                 decision = decision_record(line)
                 if start_ordinal is None:
@@ -105,16 +121,14 @@ def collect_trace(path, ways, mode, roi):
                 decisions.append(decision)
     if not reads or pending is not None:
         raise ValueError(f"Incomplete trace {path}")
-    return positions, reads, tag_misses, ties, decisions, start_ordinal
+    return positions, reads, tag_misses, ties, decisions, start_ordinal, pure
 
 
-def summarize_decisions(decisions, positions, mode, start_ordinal):
+def summarize_decisions(decisions, positions, start_ordinal):
     metrics = Counter()
     examples = {}
     for decision in decisions:
-        if mode == RECENCY:
-            metrics["eligible"] += 1
-        elif decision.baseline_eta <= decision.ordinal:
+        if decision.baseline_eta <= decision.ordinal:
             key = "baseline_expired" if decision.baseline_eta else "baseline_unknown"
             metrics[key] += 1
         elif decision.usable < 2:
@@ -125,7 +139,7 @@ def summarize_decisions(decisions, positions, mode, start_ordinal):
         if decision.baseline_way == decision.chosen_way:
             continue
         metrics["changed"] += 1
-        if mode == PREDICTION and not (
+        if not (
             decision.usable >= 2
             and decision.chosen_eta > decision.baseline_eta > decision.ordinal
         ):
@@ -161,44 +175,51 @@ def analyze_run(path, case, mode):
         or policy.getint("btp") != 100 or policy.getint("num_bits") != 2
         or policy.getboolean("hit_priority")
         or config["system.l2cache"]["prefetcher"] != "Null"
-        or (mode != BASELINE and policy.getboolean("use_recency") != (mode == RECENCY))
+        or (mode != BASELINE and policy.getboolean("use_recency"))
+        or policy.getboolean("pure_eta", fallback=False) != (mode == PURE)
     ):
         raise ValueError(f"Wrong experiment configuration: {path}")
     roi = config.getboolean("system", "exit_on_work_items")
-    positions, reads, tag_misses, ties, decisions, start_ordinal = collect_trace(
+    positions, reads, tag_misses, ties, decisions, start_ordinal, pure = collect_trace(
         path / "trace.log.gz", ways, mode, roi
     )
-    counters, examples = summarize_decisions(decisions, positions, mode, start_ordinal)
+    counters, examples = summarize_decisions(decisions, positions, start_ordinal)
     sim = stats(path / "stats.txt")
     total_ties = sum(ties.values()) - ties[1]
+    victims = pure["full_set"] if mode == PURE else sum(ties.values())
+    if mode == PURE:
+        counters = pure
     if (
-        sum(ties.values()) != sim["system.l2cache.replacements"]
-        or (mode != BASELINE and len(decisions) != total_ties)
+        victims != sim["system.l2cache.replacements"]
+        or (mode == PREDICTION and len(decisions) != total_ties)
         or counters["changed"] > counters["eligible"]
     ):
         raise ValueError(f"Inconsistent choice counts: {path}")
     instructions = sim["simInsts"]
     cycles = sim["system.cpu.numCycles"]
     misses = sim["system.l2cache.demandMisses::total"]
+    accesses = sim["system.l2cache.demandAccesses::total"]
+    if not 0 <= misses <= accesses:
+        raise ValueError(f"Inconsistent demand counters: {path}")
     return {
         "case": case, "policy": mode, "measurement": "roi" if roi else "whole-program",
         "read_ordinal_at_roi_begin": start_ordinal if roi else None,
         "instructions": instructions, "cycles": cycles,
-        "ipc": instructions / cycles, "l2_demand_misses": misses,
-        "l2_demand_mpki": misses * 1000 / instructions,
+        "l2_demand_misses": misses, "l2_demand_accesses": accesses,
+        "l2_demand_miss_rate": misses / accesses if accesses else None,
         "l2_data_reads": reads, "data_tag_misses": tag_misses,
-        "l2_data_tag_mpki": tag_misses * 1000 / instructions,
-        "tie_count": total_ties, "victims": sum(ties.values()),
+        "tie_count": None if mode == PURE else total_ties, "victims": victims,
         "tie_breaking": dict(counters), "histogram": dict(ties),
         "examples": examples, "host_seconds": sim["hostSeconds"],
-        "history_entries": policy.getint("history_entries", fallback=0) if mode == PREDICTION else 0,
-        "prediction_entries": policy.getint("prediction_entries", fallback=0) if mode == PREDICTION else 0,
+        "history_entries": policy.getint("history_entries", fallback=0) if mode in (PREDICTION, PURE) else 0,
+        "prediction_entries": policy.getint("prediction_entries", fallback=0) if mode in (PREDICTION, PURE) else 0,
     }
 
 
 def compare(results):
-    fields = ("case", "policy", "measurement", "instructions", "cycles", "ipc", "l2_demand_misses",
-              "l2_demand_mpki", "l2_data_reads", "data_tag_misses", "l2_data_tag_mpki")
+    fields = ("case", "policy", "measurement", "instructions", "cycles",
+              "l2_demand_misses", "l2_demand_accesses", "l2_demand_miss_rate",
+              "l2_data_reads", "data_tag_misses")
     reference = {row["case"]: row for row in results if row["policy"] == BASELINE}
     performance, decisions = [], []
     for row in results:
@@ -209,7 +230,12 @@ def compare(results):
         performance.append({
             **{field: row[field] for field in fields},
             "instruction_change": row["instructions"] - baseline["instructions"] if baseline else None,
-            "ipc_change_pct": 100 * (row["ipc"] / baseline["ipc"] - 1) if baseline else None,
+            "cycle_change_pct": 100 * (row["cycles"] / baseline["cycles"] - 1) if baseline else None,
+            "miss_rate_change_pp": (
+                100 * (row["l2_demand_miss_rate"] - baseline["l2_demand_miss_rate"])
+                if baseline and row["l2_demand_miss_rate"] is not None
+                and baseline["l2_demand_miss_rate"] is not None else None
+            ),
             "demand_miss_change": row["l2_demand_misses"] - baseline["l2_demand_misses"] if baseline else None,
         })
         if row["policy"] != BASELINE:
@@ -217,7 +243,9 @@ def compare(results):
             decisions.append({
                 "case": row["case"], "policy": row["policy"],
                 "full_set_victims": row["victims"], "ties": row["tie_count"],
-                **{key: details[key] for key in (
+                "opportunities": row["victims"] if row["policy"] == PURE else row["tie_count"],
+                **{key: (None if row["policy"] == PURE and key not in ("eligible", "changed")
+                         else details[key]) for key in (
                     "eligible", "changed", "baseline_unknown", "baseline_expired",
                     "no_usable_alternative", "later_in_trace", "earlier_in_trace",
                     "neither_seen_again", "unknown_address", "both_seen_again",
@@ -257,8 +285,10 @@ def main():
     if decisions:
         write_csv(args.out / "decisions.csv", decisions)
     for row in performance:
-        print(f'{row["case"]}/{row["policy"]}: IPC={row["ipc"]:.5f}, '
-              f'L2 demand MPKI={row["l2_demand_mpki"]:.4f}')
+        rate = row["l2_demand_miss_rate"]
+        rate_text = f"{rate:.3%}" if rate is not None else "n/a"
+        print(f'{row["case"]}/{row["policy"]}: cycles={row["cycles"]:,}, '
+              f'L2 demand miss rate={rate_text}')
 
 
 if __name__ == "__main__":

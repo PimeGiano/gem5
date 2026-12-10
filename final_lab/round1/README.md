@@ -1,6 +1,6 @@
 # 第一次汇报｜同一套实验比较控制负载与公开负载
 
-**主结论。** 只在最高 RRPV 并列时改变淘汰选择，在 **GAPBS PageRank / Email-Eu-core** 的 L2 读流上可少 **72.78%** 的缺失，在 **BFS / Gnutella08** 上可少 **28.96%**。把同一个 PageRank 程序换到 Gnutella08，降幅是 **9.53%**。统一对照也包含最初的 `stable`、`mixed` 和 NPB IS。第一次汇报先用完美的未来信息测量机会，第二次再对照在线预测的实际 IPC。[GAPBS](https://github.com/sbeamer/gapbs) · [Email-Eu-core 数据集](https://snap.stanford.edu/data/email-Eu-core.html) · [Gnutella08 数据集](https://snap.stanford.edu/data/p2p-Gnutella08.html) · [第二轮报告](../round2/README.md)
+**主结论。** 只在最高 RRPV 并列时改变淘汰选择，在 **GAPBS PageRank / Email-Eu-core** 的 L2 读流上可少 **72.78%** 的缺失，在 **BFS / Gnutella08** 上可少 **28.96%**。把同一个 PageRank 程序换到 Gnutella08，降幅是 **9.53%**。统一对照也包含最初的 `stable`、`mixed` 和 NPB IS。第一次汇报先用完美的未来信息测量机会，第二次再测在线策略的实际缺失率与周期数。[GAPBS](https://github.com/sbeamer/gapbs) · [Email-Eu-core 数据集](https://snap.stanford.edu/data/email-Eu-core.html) · [Gnutella08 数据集](https://snap.stanford.edu/data/p2p-Gnutella08.html) · [第二轮报告](../round2/README.md)
 
 ## 1. 为什么 Cache 要在同分候选中选择？
 
@@ -98,11 +98,11 @@ GAPBS 和 Zstandard 用 `work_begin` / `work_end` 标出核心测量区间（ROI
 
 `stable-4` 的冷启动诊断也保留在同一个审计 JSON 中。用真实填充位置重建组内 RRPV，计入 CleanEvict 命中引发的更新时，**2,024 次**路号和候选状态全部相符。忽略该更新时有 **1,256 次**不符。两个诊断核查不同层次：控制负载验证状态更新，PageRank 核对完整 ROI 观测。[控制负载详细轨迹](diagnostics/stable-4/cache.log.gz)
 
-只读回放为 Email PageRank 计出 12,036 次缺失，gem5 线上需求型读包标签缺失是 11,526。逐条判定有 658 处不同，包含两个方向的差异。真实 ROI 带着准备阶段的 Cache 状态，详细日志还记录到 **35,881 次 CleanEvict 标签查找，其中 35,816 次命中**。gem5 Classic Cache 会先做标签查找，匹配的行可以调用替换策略的 `touch()`。这一轮的离线收益始终在同一抽象读流上对比。gem5 timing 的缺失和 IPC 则按实际运行报告。[标签更新路径](../../src/mem/cache/tags/base_set_assoc.hh) · [详细 ROI 原始日志](diagnostics/gapbs-pr-email-8/trace.log.gz)
+只读回放为 Email PageRank 计出 12,036 次缺失，gem5 线上需求型读包标签缺失是 11,526。逐条判定有 658 处不同，包含两个方向的差异。真实 ROI 带着准备阶段的 Cache 状态，详细日志还记录到 **35,881 次 CleanEvict 标签查找，其中 35,816 次命中**。gem5 Classic Cache 会先做标签查找，匹配的行可以调用替换策略的 `touch()`。这一轮的离线收益始终在同一抽象读流上对比。gem5 timing 的 L2 demand 缺失率和 CPU 周期数则按实际运行报告。[标签更新路径](../../src/mem/cache/tags/base_set_assoc.hh) · [详细 ROI 原始日志](diagnostics/gapbs-pr-email-8/trace.log.gz)
 
 ### 3.5 离线潜力落实到在线能有多少？
 
-已在上述五个案例上补做在线复验。**Email PageRank** 的 L2 demand 缺失从 11,576 到 3,911（**−66.21%**），IPC 提高 **23.91%**。**Gnutella BFS** 的缺失从 6,484 到 5,861（**−9.61%**），IPC 提高 **2.72%**。Gnutella 的 CC 有 23.54% 的离线缺失空间，线上 IPC 基本持平，适合用来引出第二轮的预测覆盖与实际选择质量。比较采用原生 timing 的相同 kernel 区间，各策略在区间内提交的指令数一致。当前结果覆盖这些工作负载与指定硬件配置，预测表访问延迟仍是原型建模假设。[在线复验结果](../round2/results/performance.csv) · [在线实现与分析](../round2/README.md)
+第二轮在同一批负载上对照 SRRIP、纯 ETA 和 SRRIP + ETA。**Email PageRank** 中，混合版的 L2 demand 缺失率从 28.678% 降到 9.689%，周期减少 19.30%。纯 ETA 的缺失率为 8.066%，周期减少 21.22%。**Gnutella BFS** 中，混合版的缺失率从 48.529% 降到 43.870%，周期减少 2.65%。纯 ETA 的缺失率为 41.092%，周期减少 4.81%。**Gnutella CC** 的同分 oracle 在只读回放中减少了 23.54% 的缺失，线上混合版的周期基本持平，纯 ETA 则减少了 2.28%。这三个案例用 gem5 timing 的相同核心计算区间比较，三种策略在各自区间内提交的指令数一致。结合两种在线选路的收益，第二轮再讨论 SRRIP 的候选范围在哪些负载上值得保留。[在线复验结果](../round2/results/performance.csv) · [在线实现与分析](../round2/README.md)
 
 ## 4. 复现命令与讲法
 

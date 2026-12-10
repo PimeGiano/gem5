@@ -6,12 +6,6 @@
       "cold_tag_misses": 46080,
       "eta_snapshots_verified": 0
     },
-    "recency": {
-      "reads": 138240,
-      "hot_tag_misses": 92064,
-      "cold_tag_misses": 46080,
-      "eta_snapshots_verified": 0
-    },
     "prediction": {
       "reads": 138240,
       "hot_tag_misses": 48213,

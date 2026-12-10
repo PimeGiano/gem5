@@ -9,7 +9,7 @@ ROUND = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROUND.parent))
 from experiment import CASES, REPO, simulate, workload_inputs
 
-POLICIES = ("srrip", "recency", "prediction")
+POLICIES = ("srrip", "pure-eta", "prediction")
 
 
 def main():

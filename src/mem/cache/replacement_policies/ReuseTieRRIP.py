@@ -11,3 +11,4 @@ class ReuseTieRRIPRP(RRIPRP):
     history_entries = Param.Unsigned(4096, "Number of recent block records")
     prediction_entries = Param.Unsigned(1024, "Number of PC predictions")
     use_recency = Param.Bool(False, "Use recency as the tie breaker")
+    pure_eta = Param.Bool(False, "Choose by ETA across all ways, with LRU fallback")

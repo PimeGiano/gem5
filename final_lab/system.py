@@ -28,7 +28,7 @@ from caches import L1DCache, L1ICache, L2Cache
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--ways", type=int, choices=(4, 8), default=8)
-parser.add_argument("--policy", choices=("srrip", "recency", "prediction"),
+parser.add_argument("--policy", choices=("srrip", "recency", "prediction", "pure-eta"),
                     default="srrip")
 parser.add_argument("--roi", action="store_true", help="Measure one m5 work item")
 parser.add_argument("binary", type=Path)
@@ -61,7 +61,7 @@ else:
 
     system.l2cache.replacement_policy = ReuseTieRRIPRP(
         num_bits=2, hit_priority=False, block_size=system.cache_line_size,
-        use_recency=args.policy == "recency",
+        use_recency=args.policy == "recency", pure_eta=args.policy == "pure-eta",
     )
 system.l2cache.connectCPUSideBus(system.l2bus)
 

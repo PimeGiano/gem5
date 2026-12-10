@@ -16,7 +16,8 @@ VICTIM_RE = re.compile(
 def stats(path):
     requested = {
         "simInsts", "simTicks", "hostSeconds", "system.cpu.numCycles",
-        "system.l2cache.demandMisses::total", "system.l2cache.replacements",
+        "system.l2cache.demandMisses::total", "system.l2cache.demandAccesses::total",
+        "system.l2cache.replacements",
     }
     found = {}
     text = path.read_text()
@@ -34,6 +35,6 @@ def stats(path):
 
 def write_csv(path, rows):
     with path.open("w", newline="") as output:
-        writer = csv.DictWriter(output, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(output, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)

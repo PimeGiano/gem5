@@ -1,6 +1,7 @@
 #include "mem/cache/replacement_policies/reuse_tie_rrip.hh"
 
 #include <algorithm>
+#include <cassert>
 #include <limits>
 
 #include "base/logging.hh"
@@ -15,6 +16,7 @@ namespace replacement_policy
 
 ReuseTieRRIP::ReuseTieRRIP(const ReuseTieRRIPRPParams &p)
     : BRRIP(p), blockSize(p.block_size), useRecency(p.use_recency),
+      pureEta(p.pure_eta),
       history(useRecency ? 0 : p.history_entries),
       predictions(useRecency ? 0 : p.prediction_entries)
 {
@@ -23,6 +25,7 @@ ReuseTieRRIP::ReuseTieRRIP(const ReuseTieRRIPRPParams &p)
     fatal_if(!useRecency && (history.empty() || predictions.empty()),
              "ReuseTieRRIP requires non-empty history and prediction tables");
     fatal_if(p.btp != 100, "ReuseTieRRIP requires static insertion");
+    fatal_if(useRecency && pureEta, "Select one replacement mode");
 }
 
 bool
@@ -90,8 +93,9 @@ ReuseTieRRIP::observeRead(PacketPtr pkt)
 void
 ReuseTieRRIP::touch(const std::shared_ptr<ReplacementData> &data) const
 {
-    BRRIP::touch(data);
-    if (useRecency)
+    if (!pureEta)
+        BRRIP::touch(data);
+    if (useRecency || pureEta)
         static_cast<Line &>(*data).order = ++replacementOrdinal;
 }
 
@@ -109,11 +113,14 @@ ReuseTieRRIP::touch(const std::shared_ptr<ReplacementData> &data, PacketPtr pkt)
 void
 ReuseTieRRIP::reset(const std::shared_ptr<ReplacementData> &data) const
 {
-    BRRIP::reset(data);
     auto &line = static_cast<Line &>(*data);
+    if (pureEta)
+        line.valid = true;
+    else
+        BRRIP::reset(data);
     line.hasAddress = false;
     line.eta = 0;
-    if (useRecency)
+    if (useRecency || pureEta)
         line.order = ++replacementOrdinal;
 }
 
@@ -134,8 +141,40 @@ ReuseTieRRIP::reset(const std::shared_ptr<ReplacementData> &data, PacketPtr pkt)
 }
 
 ReplaceableEntry *
+ReuseTieRRIP::getPureVictim(const ReplacementCandidates &candidates) const
+{
+    assert(!candidates.empty());
+    auto *oldest = candidates.front();
+    auto *latest = oldest;
+    uint64_t latest_eta = 0;
+    unsigned usable = 0;
+    for (auto *candidate : candidates) {
+        const auto &line = static_cast<const Line &>(*candidate->replacementData);
+        if (!line.valid)
+            return candidate;
+        if (line.order < static_cast<const Line &>(*oldest->replacementData).order)
+            oldest = candidate;
+        if (line.eta > readOrdinal) {
+            ++usable;
+            if (line.eta > latest_eta) {
+                latest = candidate;
+                latest_eta = line.eta;
+            }
+        }
+    }
+    auto *victim = usable >= 2 ? latest : oldest;
+    DPRINTF(CacheRepl, "FinalLabPure set=%u ways=%u usable=%u lru=%u way=%u\n",
+            victim->getSet(), static_cast<unsigned>(candidates.size()), usable,
+            oldest->getWay(),
+            victim->getWay());
+    return victim;
+}
+
+ReplaceableEntry *
 ReuseTieRRIP::getVictim(const ReplacementCandidates &candidates) const
 {
+    if (pureEta)
+        return getPureVictim(candidates);
     auto *baseline = BRRIP::getVictim(candidates);
     const auto &original = static_cast<const Line &>(*baseline->replacementData);
     if (!original.valid)

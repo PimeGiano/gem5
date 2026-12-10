@@ -12,46 +12,55 @@ from charts import Figure, MUTED
 from experiment import CASES, CASE_LABELS
 
 BASELINE = "srrip"
-VARIANTS = ("recency", "prediction")
-COLORS = ("#6985a1", "#18796c")
+MODES = (BASELINE, "pure-eta", "prediction")
+LABELS = ("SRRIP", "Pure ETA", "SRRIP + ETA")
+COLORS = ("#34516d", "#bd6b46", "#18796c")
 
 
-def timing(rows, out):
-    cases = [case for case in CASES if all((case, mode) in rows
-             for mode in (BASELINE, *VARIANTS))]
+def performance(rows, out, metric):
+    cases = [case for case in CASES if all((case, mode) in rows for mode in MODES)]
     if not cases:
         return
-    left, right, top = 177, 795, 111
-    end = top + 46 * len(cases)
-    f = Figure(1045, end + 95, "Does online tie breaking improve execution?",
-               "IPC change from SRRIP for that input and configuration")
-    changes = {
-        (case, mode): 100 * (rows[case, mode]["ipc"] / rows[case, BASELINE]["ipc"] - 1)
-        for case in cases for mode in VARIANTS
-    }
-    limit = max(0.5, max(abs(value) for value in changes.values())) * 1.05
+    left, right, top = 177, 782, 111
+    end = top + 47 * len(cases)
+    if metric == "cycles":
+        title = "CPU cycles"
+        subtitle = "Bars show cycle change from SRRIP | exact cycles on the right | lower is better"
+        values = {(case, mode): 100 * (rows[case, mode][metric] /
+                  rows[case, BASELINE][metric] - 1) for case in cases for mode in MODES}
+        limit = max(0.5, max(abs(value) for value in values.values())) * 1.05
+        ticks = [-limit, -limit / 2, 0, limit / 2, limit]
+        output = "01-cpu-cycles.svg"
+    else:
+        title = "L2 demand miss rate"
+        subtitle = "Demand misses divided by demand accesses | lower is better"
+        values = {(case, mode): 100 * (rows[case, mode][metric] or 0)
+                  for case in cases for mode in MODES}
+        ticks = [0, 25, 50, 75, 100]
+        output = "02-l2-miss-rate.svg"
+    f = Figure(1190, end + 75, title, subtitle)
 
     def scale(value):
-        return left + (right - left) * (value + limit) / (2 * limit)
+        return left + (right - left) * (value - ticks[0]) / (ticks[-1] - ticks[0])
 
-    for step in (-1, -0.5, 0, 0.5, 1):
-        x = scale(limit * step)
-        f.line(x, top - 15, x, end - 10, "#435766" if step == 0 else "#dce4e8")
-        f.text(x, end + 11, f"{limit * step:+.1f}%", color=MUTED, anchor="middle")
-    f.text(814, top - 12, "Recency", size=13, color=COLORS[0])
-    f.text(925, top - 12, "Prediction", size=13, color=COLORS[1])
+    for value in ticks:
+        x = scale(value)
+        f.line(x, top - 15, x, end - 10, "#435766" if value == 0 else "#dce4e8")
+        f.text(x, end + 11, f"{value:.1f}%", color=MUTED, anchor="middle")
+    for index, (label, color) in enumerate(zip(LABELS, COLORS)):
+        f.text(804 + 120 * index, top - 12, label, size=13, color=color)
     for index, case in enumerate(cases):
-        y = top + index * 46
-        f.text(left - 12, y + 18, CASE_LABELS[case], anchor="end", weight=700)
-        for j, mode in enumerate(VARIANTS):
-            value = changes[case, mode]
+        y = top + 47 * index
+        f.text(left - 12, y + 19, CASE_LABELS[case], anchor="end", weight=700)
+        for j, mode in enumerate(MODES):
+            value = values[case, mode]
             x, zero = scale(value), scale(0)
-            f.rect(min(x, zero), y + j * 13, max(abs(x - zero), 1), 10, COLORS[j])
-            precision = 3 if 0 < abs(value) < 0.1 else 2
-            f.text(814 + j * 111, y + 18, f"{value:+.{precision}f}%",
-                   size=13, color=COLORS[j])
-    f.legend(left, end + 57, VARIANTS, COLORS, 170)
-    f.save(out / "01-timing-ipc.svg")
+            f.rect(min(x, zero), y + j * 11, max(abs(x - zero), 1), 8, COLORS[j])
+            raw = rows[case, mode][metric]
+            label = "n/a" if raw is None else (f"{raw:,}" if metric == "cycles" else f"{raw:.3%}")
+            f.text(804 + 120 * j, y + 19, label, size=13, color=COLORS[j])
+    f.legend(left, end + 52, LABELS, COLORS, 175)
+    f.save(out / output)
 
 
 def coverage(rows, out):
@@ -83,7 +92,7 @@ def coverage(rows, out):
         f.text(left + width + 7, y + 15, f'{data["changed"] / total:.1%}' if total else "n/a", size=12)
     f.legend(35, end + 56, ("Default unavailable", "No usable alternative", "Kept default", "Changed"),
              colors, 218)
-    f.save(out / "02-prediction-coverage.svg")
+    f.save(out / "03-hybrid-coverage.svg")
 
 
 def rankings(rows, out):
@@ -115,7 +124,7 @@ def rankings(rows, out):
             x += segment
         f.text(left + width + 7, y + 15, f"{total:,}", size=12)
     f.legend(40, end + 56, ("Chosen returns later", "Chosen returns earlier", "Unresolved"), colors, 220)
-    f.save(out / "03-ranking-quality.svg")
+    f.save(out / "04-hybrid-ranking.svg")
 
 
 def main():
@@ -124,7 +133,8 @@ def main():
     args = parser.parse_args()
     rows = {(row["case"], row["policy"]): row for row in json.loads(args.analysis.read_text())}
     output = args.analysis.parent
-    timing(rows, output)
+    performance(rows, output, "cycles")
+    performance(rows, output, "l2_demand_miss_rate")
     coverage(rows, output)
     rankings(rows, output)
 
