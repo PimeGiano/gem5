@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="631" viewBox="0 0 1100 631" role="img">
+<title>Learned RRIP tie breaking</title>
+<rect x="0.00" y="0.00" width="1100.00" height="631.00" fill="#ffffff"/>
+<text x="30.00" y="40.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700">Learned RRIP tie breaking</text>
+<text x="30.00" y="65.00" fill="#506472" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Negative values indicate improvement | 2-way is a separate configuration</text>
+<text x="199.00" y="98.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">CPU cycles (% change)</text>
+<line x1="222.00" y1="110.00" x2="222.00" y2="549.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="222.00" y="566.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">-18.47</text>
+<line x1="310.50" y1="110.00" x2="310.50" y2="549.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="310.50" y="566.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">-9.24</text>
+<line x1="399.00" y1="110.00" x2="399.00" y2="549.00" stroke="#536c7a" stroke-width="1"/>
+<text x="399.00" y="566.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">0</text>
+<line x1="487.50" y1="110.00" x2="487.50" y2="549.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="487.50" y="566.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">+9.24</text>
+<line x1="576.00" y1="110.00" x2="576.00" y2="549.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="576.00" y="566.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">+18.47</text>
+<text x="190.00" y="133.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">NPB IS (8w)</text>
+<rect x="399.00" y="120.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="399.00" y="130.00" width="6.63" height="8.00" fill="#a95f40"/>
+<text x="190.00" y="166.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">STREAM (8w)</text>
+<rect x="399.00" y="153.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="398.88" y="163.00" width="1.00" height="8.00" fill="#a95f40"/>
+<text x="190.00" y="199.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Embench UD (8w)</text>
+<rect x="399.00" y="186.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="399.00" y="196.00" width="1.00" height="8.00" fill="#a95f40"/>
+<text x="190.00" y="232.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">PR / Email (8w)</text>
+<rect x="361.50" y="219.00" width="37.50" height="8.00" fill="#18796c"/>
+<rect x="222.00" y="229.00" width="177.00" height="8.00" fill="#a95f40"/>
+<text x="190.00" y="265.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">PR / Gnutella (8w)</text>
+<rect x="399.00" y="252.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="399.00" y="262.00" width="1.00" height="8.00" fill="#a95f40"/>
+<text x="190.00" y="298.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">BFS / Gnutella (8w)</text>
+<rect x="395.79" y="285.00" width="3.21" height="8.00" fill="#18796c"/>
+<rect x="381.03" y="295.00" width="17.97" height="8.00" fill="#a95f40"/>
+<text x="190.00" y="331.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">CC / Gnutella (8w)</text>
+<rect x="399.00" y="318.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="394.91" y="328.00" width="4.09" height="8.00" fill="#a95f40"/>
+<text x="190.00" y="364.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Zstandard (8w)</text>
+<rect x="399.00" y="351.00" width="1.31" height="8.00" fill="#18796c"/>
+<rect x="399.00" y="361.00" width="1.87" height="8.00" fill="#a95f40"/>
+<text x="190.00" y="397.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">PR / Email (2w)</text>
+<rect x="399.00" y="384.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="399.00" y="394.00" width="1.00" height="8.00" fill="#a95f40"/>
+<text x="190.00" y="430.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">PR / Gnutella (2w)</text>
+<rect x="394.88" y="417.00" width="4.12" height="8.00" fill="#18796c"/>
+<rect x="399.00" y="427.00" width="26.40" height="8.00" fill="#a95f40"/>
+<text x="190.00" y="463.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">BFS / Gnutella (2w)</text>
+<rect x="399.00" y="450.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="399.00" y="460.00" width="1.00" height="8.00" fill="#a95f40"/>
+<text x="190.00" y="496.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">CC / Gnutella (2w)</text>
+<rect x="399.00" y="483.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="399.00" y="493.00" width="4.56" height="8.00" fill="#a95f40"/>
+<text x="190.00" y="529.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Zstandard (2w)</text>
+<rect x="399.00" y="516.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="399.00" y="526.00" width="2.77" height="8.00" fill="#a95f40"/>
+<text x="639.00" y="98.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">L2 demand miss rate (percentage points)</text>
+<line x1="662.00" y1="110.00" x2="662.00" y2="549.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="662.00" y="566.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">-20.22</text>
+<line x1="750.50" y1="110.00" x2="750.50" y2="549.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="750.50" y="566.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">-10.11</text>
+<line x1="839.00" y1="110.00" x2="839.00" y2="549.00" stroke="#536c7a" stroke-width="1"/>
+<text x="839.00" y="566.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">0</text>
+<line x1="927.50" y1="110.00" x2="927.50" y2="549.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="927.50" y="566.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">+10.11</text>
+<line x1="1016.00" y1="110.00" x2="1016.00" y2="549.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="1016.00" y="566.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">+20.22</text>
+<rect x="839.00" y="120.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="839.00" y="130.00" width="8.51" height="8.00" fill="#a95f40"/>
+<rect x="839.00" y="153.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="838.98" y="163.00" width="1.00" height="8.00" fill="#a95f40"/>
+<rect x="839.00" y="186.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="839.00" y="196.00" width="1.00" height="8.00" fill="#a95f40"/>
+<rect x="804.96" y="219.00" width="34.04" height="8.00" fill="#18796c"/>
+<rect x="662.00" y="229.00" width="177.00" height="8.00" fill="#a95f40"/>
+<rect x="838.89" y="252.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="839.00" y="262.00" width="3.43" height="8.00" fill="#a95f40"/>
+<rect x="835.53" y="285.00" width="3.47" height="8.00" fill="#18796c"/>
+<rect x="814.60" y="295.00" width="24.40" height="8.00" fill="#a95f40"/>
+<rect x="838.52" y="318.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="834.99" y="328.00" width="4.01" height="8.00" fill="#a95f40"/>
+<rect x="839.00" y="351.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="839.00" y="361.00" width="3.25" height="8.00" fill="#a95f40"/>
+<rect x="838.98" y="384.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="838.98" y="394.00" width="1.00" height="8.00" fill="#a95f40"/>
+<rect x="837.21" y="417.00" width="1.79" height="8.00" fill="#18796c"/>
+<rect x="839.00" y="427.00" width="27.76" height="8.00" fill="#a95f40"/>
+<rect x="838.72" y="450.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="839.00" y="460.00" width="1.00" height="8.00" fill="#a95f40"/>
+<rect x="839.00" y="483.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="839.00" y="493.00" width="6.87" height="8.00" fill="#a95f40"/>
+<rect x="838.61" y="516.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="839.00" y="526.00" width="4.13" height="8.00" fill="#a95f40"/>
+<rect x="199.00" y="593.00" width="12.00" height="12.00" fill="#18796c"/>
+<text x="217.00" y="604.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">vs. 2-bit SRRIP</text>
+<rect x="399.00" y="593.00" width="12.00" height="12.00" fill="#a95f40"/>
+<text x="417.00" y="604.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">vs. 8-bit SRRIP</text>
+</svg>

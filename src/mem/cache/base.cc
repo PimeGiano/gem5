@@ -58,6 +58,7 @@
 #include "mem/cache/mshr_queue.hh"
 #include "mem/cache/prefetch/base.hh"
 #include "mem/cache/queue_entry.hh"
+#include "mem/cache/replacement_policies/rescue_rrip.hh"
 #include "mem/cache/replacement_policies/reuse_tie_rrip.hh"
 #include "mem/cache/tags/compressed_tags.hh"
 #include "mem/cache/tags/partitioning_policies/partition_manager.hh"
@@ -1305,6 +1306,9 @@ BaseCache::access(PacketPtr pkt, CacheBlk *&blk, Cycles &lat,
             params.replacement_policy);
         if (policy)
             policy->observeRead(pkt);
+        else if (auto *rescue = dynamic_cast<replacement_policy::RescueRRIP *>(
+                     params.replacement_policy))
+            rescue->observeRead(pkt);
     }
 
     // Access block in the tags
