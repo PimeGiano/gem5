@@ -28,7 +28,8 @@ from caches import L1DCache, L1ICache, L2Cache
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--ways", type=int, choices=(4, 8), default=8)
-parser.add_argument("--policy", choices=("srrip", "recency", "prediction", "pure-eta"),
+parser.add_argument("--policy", choices=("srrip", "srrip-3bit", "rescue", "rescue-early",
+                                         "recency", "prediction", "pure-eta"),
                     default="srrip")
 parser.add_argument("--roi", action="store_true", help="Measure one m5 work item")
 parser.add_argument("binary", type=Path)
@@ -54,8 +55,16 @@ system.l2cache.assoc = args.ways
 # Keep 256 sets and the same address-to-set mapping at both associativities.
 system.l2cache.size = f"{16 * args.ways}KiB"
 system.l2cache.prefetcher = NULL
-if args.policy == "srrip":
-    system.l2cache.replacement_policy = RRIPRP(num_bits=2, hit_priority=False)
+if args.policy in ("srrip", "srrip-3bit"):
+    system.l2cache.replacement_policy = RRIPRP(
+        num_bits=3 if args.policy == "srrip-3bit" else 2, hit_priority=False,
+    )
+elif args.policy in ("rescue", "rescue-early"):
+    from m5.objects import RescueRRIPRP
+
+    system.l2cache.replacement_policy = RescueRRIPRP(
+        num_bits=2, hit_priority=False, promotion_from=3 if args.policy == "rescue" else 2,
+    )
 else:
     from m5.objects import ReuseTieRRIPRP
 

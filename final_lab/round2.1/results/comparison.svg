@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="627" viewBox="0 0 1120 627" role="img">
+<title>One-bit tie breakers vs. 3-bit SRRIP-FP</title>
+<rect x="0.00" y="0.00" width="1120.00" height="627.00" fill="#ffffff"/>
+<text x="30.00" y="40.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700">One-bit tie breakers vs. 3-bit SRRIP-FP</text>
+<text x="30.00" y="65.00" fill="#506472" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400">Equal state budget | zero means equal to 3-bit SRRIP-FP | lower is better</text>
+<text x="166.00" y="98.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">CPU cycles (%)</text>
+<line x1="191.00" y1="110.00" x2="191.00" y2="540.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="191.00" y="560.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">-5.07</text>
+<line x1="282.00" y1="110.00" x2="282.00" y2="540.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="282.00" y="560.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">-2.53</text>
+<line x1="373.00" y1="110.00" x2="373.00" y2="540.00" stroke="#536c7a" stroke-width="1"/>
+<text x="373.00" y="560.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">0</text>
+<line x1="464.00" y1="110.00" x2="464.00" y2="540.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="464.00" y="560.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">+2.53</text>
+<line x1="555.00" y1="110.00" x2="555.00" y2="540.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="555.00" y="560.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">+5.07</text>
+<text x="154.00" y="133.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Stable 4-way</text>
+<rect x="373.00" y="120.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="373.00" y="131.00" width="1.00" height="8.00" fill="#9b4c7d"/>
+<text x="154.00" y="168.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Stable 8-way</text>
+<rect x="373.00" y="155.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="373.00" y="166.00" width="1.00" height="8.00" fill="#9b4c7d"/>
+<text x="154.00" y="203.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Mixed 4-way</text>
+<rect x="373.00" y="190.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="191.00" y="201.00" width="182.00" height="8.00" fill="#9b4c7d"/>
+<text x="154.00" y="238.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Mixed 8-way</text>
+<rect x="373.00" y="225.00" width="26.66" height="8.00" fill="#18796c"/>
+<rect x="373.00" y="236.00" width="19.42" height="8.00" fill="#9b4c7d"/>
+<text x="154.00" y="273.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">NPB IS</text>
+<rect x="373.00" y="260.00" width="13.32" height="8.00" fill="#18796c"/>
+<rect x="373.00" y="271.00" width="12.50" height="8.00" fill="#9b4c7d"/>
+<text x="154.00" y="308.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">STREAM</text>
+<rect x="371.99" y="295.00" width="1.01" height="8.00" fill="#18796c"/>
+<rect x="371.99" y="306.00" width="1.01" height="8.00" fill="#9b4c7d"/>
+<text x="154.00" y="343.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Embench UD</text>
+<rect x="373.00" y="330.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="373.00" y="341.00" width="1.00" height="8.00" fill="#9b4c7d"/>
+<text x="154.00" y="378.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">PR / Email</text>
+<rect x="351.84" y="365.00" width="21.16" height="8.00" fill="#18796c"/>
+<rect x="349.07" y="376.00" width="23.93" height="8.00" fill="#9b4c7d"/>
+<text x="154.00" y="413.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">PR / Gnutella</text>
+<rect x="365.78" y="400.00" width="7.22" height="8.00" fill="#18796c"/>
+<rect x="364.34" y="411.00" width="8.66" height="8.00" fill="#9b4c7d"/>
+<text x="154.00" y="448.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">BFS / Gnutella</text>
+<rect x="373.00" y="435.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="363.31" y="446.00" width="9.69" height="8.00" fill="#9b4c7d"/>
+<text x="154.00" y="483.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">CC / Gnutella</text>
+<rect x="373.00" y="470.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="367.30" y="481.00" width="5.70" height="8.00" fill="#9b4c7d"/>
+<text x="154.00" y="518.00" fill="#142b38" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">Zstandard</text>
+<rect x="373.00" y="505.00" width="2.24" height="8.00" fill="#18796c"/>
+<rect x="373.00" y="516.00" width="2.26" height="8.00" fill="#9b4c7d"/>
+<text x="641.00" y="98.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700">L2 demand miss rate (percentage points)</text>
+<line x1="666.00" y1="110.00" x2="666.00" y2="540.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="666.00" y="560.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">-6.48</text>
+<line x1="757.00" y1="110.00" x2="757.00" y2="540.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="757.00" y="560.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">-3.24</text>
+<line x1="848.00" y1="110.00" x2="848.00" y2="540.00" stroke="#536c7a" stroke-width="1"/>
+<text x="848.00" y="560.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">0</text>
+<line x1="939.00" y1="110.00" x2="939.00" y2="540.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="939.00" y="560.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">+3.24</text>
+<line x1="1030.00" y1="110.00" x2="1030.00" y2="540.00" stroke="#dce4e8" stroke-width="1"/>
+<text x="1030.00" y="560.00" fill="#506472" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400">+6.48</text>
+<rect x="848.00" y="120.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="848.00" y="131.00" width="1.00" height="8.00" fill="#9b4c7d"/>
+<rect x="848.00" y="155.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="848.00" y="166.00" width="1.00" height="8.00" fill="#9b4c7d"/>
+<rect x="848.00" y="190.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="666.00" y="201.00" width="182.00" height="8.00" fill="#9b4c7d"/>
+<rect x="848.00" y="225.00" width="23.40" height="8.00" fill="#18796c"/>
+<rect x="848.00" y="236.00" width="17.33" height="8.00" fill="#9b4c7d"/>
+<rect x="848.00" y="260.00" width="18.62" height="8.00" fill="#18796c"/>
+<rect x="848.00" y="271.00" width="18.11" height="8.00" fill="#9b4c7d"/>
+<rect x="847.98" y="295.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="847.98" y="306.00" width="1.00" height="8.00" fill="#9b4c7d"/>
+<rect x="848.00" y="330.00" width="1.00" height="8.00" fill="#18796c"/>
+<rect x="848.00" y="341.00" width="1.00" height="8.00" fill="#9b4c7d"/>
+<rect x="829.67" y="365.00" width="18.33" height="8.00" fill="#18796c"/>
+<rect x="829.86" y="376.00" width="18.14" height="8.00" fill="#9b4c7d"/>
+<rect x="848.00" y="400.00" width="2.13" height="8.00" fill="#18796c"/>
+<rect x="848.00" y="411.00" width="2.07" height="8.00" fill="#9b4c7d"/>
+<rect x="845.17" y="435.00" width="2.83" height="8.00" fill="#18796c"/>
+<rect x="837.94" y="446.00" width="10.06" height="8.00" fill="#9b4c7d"/>
+<rect x="846.17" y="470.00" width="1.83" height="8.00" fill="#18796c"/>
+<rect x="847.26" y="481.00" width="1.00" height="8.00" fill="#9b4c7d"/>
+<rect x="848.00" y="505.00" width="7.07" height="8.00" fill="#18796c"/>
+<rect x="848.00" y="516.00" width="6.75" height="8.00" fill="#9b4c7d"/>
+<rect x="165.00" y="592.00" width="12.00" height="12.00" fill="#18796c"/>
+<text x="183.00" y="603.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">3 -&gt; 2 hit</text>
+<rect x="340.00" y="592.00" width="12.00" height="12.00" fill="#9b4c7d"/>
+<text x="358.00" y="603.00" fill="#142b38" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400">2 -&gt; 1 hit</text>
+</svg>
