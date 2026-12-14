@@ -31,12 +31,16 @@ parser.add_argument("--ways", type=int, choices=(2, 4, 8), default=8)
 SRRIP_BITS = {"srrip": 2, "srrip-3bit": 3, "srrip-4bit": 4, "srrip-8bit": 8}
 RESCUE_MODES = {"pair-rrip": 0, "fixed-history": 1, "rescue-early": 2, "rescue": 3}
 parser.add_argument("--policy", choices=(*SRRIP_BITS, *RESCUE_MODES,
-                                        "recency", "prediction", "pure-eta"),
+                                        "recency", "prediction", "pure-eta",
+                                        "oracle-tie", "oracle-all"),
                     default="srrip")
+parser.add_argument("--oracle-input", type=Path)
 parser.add_argument("--roi", action="store_true", help="Measure one m5 work item")
 parser.add_argument("binary", type=Path)
 parser.add_argument("program_args", nargs=argparse.REMAINDER)
 args = parser.parse_args()
+if (args.policy in ("oracle-tie", "oracle-all")) != bool(args.oracle_input):
+    parser.error("Oracle policies require a reference stream")
 binary = str(args.binary.resolve())
 
 system = System(cache_line_size=64, mem_mode="timing", exit_on_work_items=args.roi)
@@ -73,6 +77,8 @@ else:
     system.l2cache.replacement_policy = ReuseTieRRIPRP(
         num_bits=2, hit_priority=False, block_size=system.cache_line_size,
         use_recency=args.policy == "recency", pure_eta=args.policy == "pure-eta",
+        oracle_input=str(args.oracle_input.resolve()) if args.oracle_input else "",
+        oracle_all=args.policy == "oracle-all",
     )
 system.l2cache.connectCPUSideBus(system.l2bus)
 
@@ -88,6 +94,7 @@ system.cpu.createThreads()
 
 root = Root(full_system=False, system=system)
 m5.instantiate()
+oracle = system.l2cache.replacement_policy if args.oracle_input else None
 if args.roi:
     m5.trace.disable()
     begin = m5.simulate()
@@ -95,13 +102,19 @@ if args.roi:
         raise RuntimeError(f"Expected workbegin, got {begin.getCause()}")
     print(f"FinalLab ROI begin @ tick {m5.curTick()}", flush=True)
     m5.stats.reset()
+    if oracle is not None:
+        oracle.startOracle()
     m5.trace.enable()
     end = m5.simulate()
     m5.trace.disable()
+    if oracle is not None:
+        oracle.stopOracle()
     if end.getCause() != "workend":
         raise RuntimeError(f"Expected workend, got {end.getCause()}")
     print(f"FinalLab ROI end @ tick {m5.curTick()}", flush=True)
     m5.stats.dump(message="FinalLabROI")
+elif oracle is not None:
+    oracle.startOracle()
 event = m5.simulate()
 print(f"Exiting @ tick {m5.curTick()} because {event.getCause()}", flush=True)
 raise SystemExit(event.getCode())

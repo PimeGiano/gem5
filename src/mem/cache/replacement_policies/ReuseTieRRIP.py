@@ -1,5 +1,6 @@
 from m5.objects.ReplacementPolicies import RRIPRP
 from m5.params import Param
+from m5.SimObject import PyBindMethod
 
 
 class ReuseTieRRIPRP(RRIPRP):
@@ -12,3 +13,6 @@ class ReuseTieRRIPRP(RRIPRP):
     prediction_entries = Param.Unsigned(1024, "Number of PC predictions")
     use_recency = Param.Bool(False, "Use recency as the tie breaker")
     pure_eta = Param.Bool(False, "Choose by ETA across all ways, with LRU fallback")
+    oracle_input = Param.String("", "Per-set demand reference stream for oracle experiments")
+    oracle_all = Param.Bool(False, "Apply oracle ordering over all ways")
+    cxx_exports = [PyBindMethod("startOracle"), PyBindMethod("stopOracle")]

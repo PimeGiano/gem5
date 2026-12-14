@@ -1300,15 +1300,22 @@ BaseCache::access(PacketPtr pkt, CacheBlk *&blk, Cycles &lat,
                 name());
 
     const bool data_read = replacement_policy::ReuseTieRRIP::isDemandDataRead(pkt);
-    if (data_read) {
+    const bool demand = pkt->isDemand() && !pkt->req->isUncacheable();
+    if (demand) {
         const auto &params = static_cast<const BaseCacheParams &>(this->params());
         auto *policy = dynamic_cast<replacement_policy::ReuseTieRRIP *>(
             params.replacement_policy);
-        if (policy)
-            policy->observeRead(pkt);
-        else if (auto *rescue = dynamic_cast<replacement_policy::RescueRRIP *>(
-                     params.replacement_policy))
-            rescue->observeRead(pkt);
+        if (policy) {
+            policy->observeOracle(pkt);
+            if (data_read)
+                policy->observeRead(pkt);
+        } else if (data_read) {
+            if (auto *rescue = dynamic_cast<replacement_policy::RescueRRIP *>(
+                    params.replacement_policy))
+                rescue->observeRead(pkt);
+        }
+        DPRINTF(CacheRepl, "FinalLabDemand key=%#llx\n",
+                ((pkt->getAddr() / blkSize) << 1) | pkt->isSecure());
     }
 
     // Access block in the tags

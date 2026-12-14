@@ -14,6 +14,8 @@ GAPBS 运行 PageRank、BFS、Connected Components。Email-Eu-core 是机构内�
 
 GAPBS 在调用原有 kernel 前后插入 gem5 `work_begin`、`work_end`，建图和原有 `-v` 校验在区间外。Zstandard 的 [驱动程序](zstd_roi.c) 调用未修改的库，文件读入、解压和逐字节校验在压缩区间之外。两种程序都在退出前完成校验。
 
+第 2.3 轮的扩展筛选增加了 CollegeMsg 上的 PageRank。原始 SNAP gzip 的 SHA-256 是 `50ae2d98ed3bad9ddb18dbd495a89e5e10cfb8f7e86932827db29fc41b41f9fa`。去掉时间列，对 1,899 个顶点按原 ID 从小到大重编号到 0–1898，去重并按 `(起点, 终点)` 排序，得到 20,296 条有向边。转换后边表的 SHA-256 是 `a32d90d0bd407495182ea5be27b4ebd9bfbd46d59aa3c207dc0f96c3cef2a4c8`。[Stanford SNAP CollegeMsg](https://snap.stanford.edu/data/CollegeMsg.html)
+
 ## 重建资产
 
 当前 `assets/` 含实验用静态 RISC-V ELF 与转换后的边文本。重建使用 Bootlin 的 **riscv64-lp64d glibc stable-2024.05-1**，GCC 13.3.0，工具链包 SHA-256 为 `78e16f3def8b2ff3da09c16155f993ac7e4dc1791d0904ada03fcb2e04910aab`。归档完整性由 [build.py](build.py) 检查，资产中保留了各项目的许可文件。 [Bootlin 官方下载](https://toolchains.bootlin.com/releases_riscv64-lp64d.html)

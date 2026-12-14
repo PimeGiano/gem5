@@ -48,6 +48,9 @@ def workload_inputs(cases, input_dir):
     for name, program, dataset, options in (
         ("gapbs-pr-email", "pr", "email-eu-core", ("-i", "40")),
         ("gapbs-pr-gnutella", "pr", "gnutella08", ("-i", "40")),
+        ("gapbs-pr-college", "pr", "college-msg", ("-i", "40")),
+        ("gapbs-bfs-email", "bfs", "email-eu-core", ("-r", "0")),
+        ("gapbs-cc-email", "cc", "email-eu-core", ()),
         ("gapbs-bfs-gnutella", "bfs", "gnutella08", ("-r", "0")),
         ("gapbs-cc-gnutella", "cc", "gnutella08", ()),
     ):
@@ -84,7 +87,8 @@ def verify_console(path, workload):
         raise ValueError(f"Expected a single measured work item: {path}")
 
 
-def simulate(case, gem5, inputs, root, policy="srrip", debug_flags="CacheRepl"):
+def simulate(case, gem5, inputs, root, policy="srrip", debug_flags="CacheRepl",
+             oracle_input=None):
     name, ways = case.rsplit("-", 1)
     out = root / case
     out.mkdir(parents=True, exist_ok=True)
@@ -97,6 +101,8 @@ def simulate(case, gem5, inputs, root, policy="srrip", debug_flags="CacheRepl"):
     ]
     if workload.roi:
         command.append("--roi")
+    if oracle_input is not None:
+        command.extend(("--oracle-input", str(oracle_input)))
     command.extend((str(workload.binary), *workload.arguments))
     console = out / "console.log"
     start = time.monotonic()

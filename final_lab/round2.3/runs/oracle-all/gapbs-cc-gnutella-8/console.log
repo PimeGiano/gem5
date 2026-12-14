@@ -1,0 +1,34 @@
+Global frequency set at 1000000000000 ticks per second
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (8192 Mbytes) does not match the address range assigned (512 Mbytes)
+src/arch/riscv/isa.cc:321: info: RVV enabled, VLEN = 256 bits, ELEN = 64 bits
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:32] into equal-sized buckets. Rounding up.
+src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:8] into equal-sized buckets. Rounding up.
+src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.1.0.1
+gem5 compiled Dec 14 2026 15:28:22
+gem5 started Dec 14 2026 15:45:10
+gem5 executing on DESKTOP-HB7UFHO, pid 59
+command line: /home/yizhanzhu/gem5/build/RISCV/gem5.opt --outdir=/home/yizhanzhu/gem5/final_lab/round2.3/runs/oracle-all/gapbs-cc-gnutella-8 --remote-gdb-port=0 --debug-flags=CacheRepl --debug-activate=system.l2cache --debug-file=trace.log.gz /home/yizhanzhu/gem5/final_lab/system.py --ways 8 --policy oracle-all --roi --oracle-input /home/yizhanzhu/gem5/final_lab/round2.3/runs/reference/gapbs-cc-gnutella-8.hex /home/yizhanzhu/gem5/final_lab/workloads/assets/gapbs-cc -f /home/yizhanzhu/gem5/final_lab/workloads/assets/gnutella08.el -n 1 -v
+
+info: Standard input is not a terminal, disabling listeners.
+src/sim/syscall_emul.cc:97: warn: ignoring syscall set_robust_list(...)
+      (further warnings will be suppressed)
+src/sim/syscall_emul.hh:1127: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.
+      Returning '/home/yizhanzhu/gem5/final_lab/workloads/assets/gapbs-cc'
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)
+Read Time:           0.00934
+Build Time:          0.00156
+Graph has 6301 nodes and 20777 directed edges for degree: 3
+FinalLab ROI begin @ tick 13552232000
+FinalLab ROI end @ tick 14594259000
+Trial Time:          0.00104
+Verification:           PASS
+Verification Time:   0.00154
+Average Time:        0.00104
+Exiting @ tick 16190205000 because exiting with last active thread context

@@ -2,6 +2,9 @@
 #define __MEM_CACHE_REPLACEMENT_POLICIES_REUSE_TIE_RRIP_HH__
 
 #include <cstdint>
+#include <array>
+#include <string>
+#include <unordered_map>
 #include <vector>
 
 #include "mem/cache/replacement_policies/brrip_rp.hh"
@@ -47,6 +50,15 @@ class ReuseTieRRIP : public BRRIP
     const unsigned blockSize;
     const bool useRecency;
     const bool pureEta;
+    const std::string oracleInput;
+    const bool oracleAll;
+    bool oracleActive = false;
+    static constexpr unsigned OracleSets = 256;
+    static constexpr unsigned ResyncWindow = 16;
+    std::vector<std::vector<Addr>> oracleStreams;
+    std::unordered_map<Addr, std::vector<size_t>> oraclePositions;
+    std::array<size_t, OracleSets> oracleCursor{};
+    std::array<bool, OracleSets> oracleSynced{};
     std::vector<History> history;
     std::vector<Prediction> predictions;
     uint64_t readOrdinal = 0;
@@ -57,12 +69,17 @@ class ReuseTieRRIP : public BRRIP
     Prediction &predictionFor(Addr pc);
     ReplaceableEntry *getPureVictim(const ReplacementCandidates &candidates)
         const;
+    ReplaceableEntry *getOracleVictim(const ReplacementCandidates &candidates,
+                                       ReplaceableEntry *baseline) const;
 
   public:
     explicit ReuseTieRRIP(const ReuseTieRRIPRPParams &p);
 
     static bool isDemandDataRead(PacketPtr pkt);
     void observeRead(PacketPtr pkt);
+    void observeOracle(PacketPtr pkt);
+    void startOracle();
+    void stopOracle();
 
     void touch(const std::shared_ptr<ReplacementData> &data) const override;
     void touch(const std::shared_ptr<ReplacementData> &data,

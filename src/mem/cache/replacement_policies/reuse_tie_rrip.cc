@@ -2,10 +2,12 @@
 
 #include <algorithm>
 #include <cassert>
+#include <fstream>
 #include <limits>
 
 #include "base/logging.hh"
 #include "debug/CacheRepl.hh"
+#include "mem/cache/cache_blk.hh"
 #include "mem/packet.hh"
 #include "params/ReuseTieRRIPRP.hh"
 
@@ -17,15 +19,103 @@ namespace replacement_policy
 ReuseTieRRIP::ReuseTieRRIP(const ReuseTieRRIPRPParams &p)
     : BRRIP(p), blockSize(p.block_size), useRecency(p.use_recency),
       pureEta(p.pure_eta),
-      history(useRecency ? 0 : p.history_entries),
-      predictions(useRecency ? 0 : p.prediction_entries)
+      oracleInput(p.oracle_input), oracleAll(p.oracle_all),
+      history(useRecency || !oracleInput.empty() ? 0 : p.history_entries),
+      predictions(useRecency || !oracleInput.empty() ? 0 : p.prediction_entries)
 {
     fatal_if(blockSize == 0 || (blockSize & (blockSize - 1)) != 0,
              "ReuseTieRRIP requires a power-of-two block size");
-    fatal_if(!useRecency && (history.empty() || predictions.empty()),
+    fatal_if(oracleInput.empty() && !useRecency && (history.empty() || predictions.empty()),
              "ReuseTieRRIP requires non-empty history and prediction tables");
     fatal_if(p.btp != 100, "ReuseTieRRIP requires static insertion");
     fatal_if(useRecency && pureEta, "Select one replacement mode");
+}
+
+void
+ReuseTieRRIP::startOracle()
+{
+    fatal_if(oracleInput.empty() || !oracleStreams.empty(),
+             "Oracle requires a fresh policy and reference stream");
+    std::ifstream input(oracleInput);
+    fatal_if(!input, "Cannot read oracle reference %s", oracleInput);
+    oracleStreams.resize(OracleSets);
+    Addr key;
+    while (input >> std::hex >> key) {
+        auto &stream = oracleStreams[(key >> 1) % OracleSets];
+        oraclePositions[key].push_back(stream.size());
+        stream.push_back(key);
+    }
+    fatal_if(!input.eof() || oraclePositions.empty(),
+             "Invalid or empty oracle reference %s", oracleInput);
+    oracleActive = true;
+}
+
+void
+ReuseTieRRIP::stopOracle()
+{
+    oracleActive = false;
+}
+
+void
+ReuseTieRRIP::observeOracle(PacketPtr pkt)
+{
+    if (!oracleActive)
+        return;
+    const Addr block = blockNumber(pkt);
+    const Addr key = (block << 1) | pkt->isSecure();
+    const unsigned set = block % OracleSets;
+    auto &cursor = oracleCursor[set];
+    const auto &stream = oracleStreams[set];
+    const size_t end = std::min(cursor + ResyncWindow, stream.size());
+    size_t index = cursor;
+    while (index < end && stream[index] != key)
+        ++index;
+    oracleSynced[set] = index < end;
+    DPRINTF(CacheRepl, "FinalLabOracleAlign set=%u status=%s skipped=%llu\n",
+            set, index == end ? "unmatched" : index == cursor ? "exact" : "resync",
+            (unsigned long long)(index == end ? 0 : index - cursor));
+    if (index < end)
+        cursor = index + 1;
+}
+
+ReplaceableEntry *
+ReuseTieRRIP::getOracleVictim(const ReplacementCandidates &candidates,
+                              ReplaceableEntry *baseline) const
+{
+    const unsigned set = baseline->getSet();
+    if (!oracleSynced[set])
+        return baseline;
+    const auto next = [&](const ReplaceableEntry *entry) -> size_t {
+        const auto *block = static_cast<const CacheBlk *>(entry);
+        const Addr key = (((block->getTag() * OracleSets) + set) << 1) |
+                         block->isSecure();
+        const auto found = oraclePositions.find(key);
+        if (found != oraclePositions.end()) {
+            const auto &positions = found->second;
+            const auto future = std::lower_bound(positions.begin(), positions.end(),
+                                                 oracleCursor[set]);
+            if (future != positions.end())
+                return *future;
+        }
+        return std::numeric_limits<size_t>::max();
+    };
+    auto *victim = baseline;
+    size_t farthest = next(baseline);
+    const auto &original = static_cast<const Line &>(*baseline->replacementData);
+    for (auto *candidate : candidates) {
+        const auto &line = static_cast<const Line &>(*candidate->replacementData);
+        if (!oracleAll && line.rrpv != original.rrpv)
+            continue;
+        const size_t future = next(candidate);
+        if (future > farthest) {
+            victim = candidate;
+            farthest = future;
+        }
+    }
+    if (victim != baseline)
+        DPRINTF(CacheRepl, "FinalLabOracleChoice set=%u base=%u way=%u\n",
+                set, baseline->getWay(), victim->getWay());
+    return victim;
 }
 
 bool
@@ -61,7 +151,7 @@ void
 ReuseTieRRIP::observeRead(PacketPtr pkt)
 {
     ++readOrdinal;
-    if (useRecency)
+    if (useRecency || !oracleInput.empty())
         return;
 
     // A second observation closes the interval for the previous PC.
@@ -103,7 +193,7 @@ void
 ReuseTieRRIP::touch(const std::shared_ptr<ReplacementData> &data, PacketPtr pkt)
 {
     touch(data);
-    if (!useRecency && isDemandDataRead(pkt)) {
+    if (!useRecency && oracleInput.empty() && isDemandDataRead(pkt)) {
         const auto *entry = historyFor(pkt);
         static_cast<Line &>(*data).eta =
             entry && entry->access == readOrdinal ? entry->eta : 0;
@@ -131,7 +221,7 @@ ReuseTieRRIP::reset(const std::shared_ptr<ReplacementData> &data, PacketPtr pkt)
     auto &line = static_cast<Line &>(*data);
     line.block = blockNumber(pkt);
     line.hasAddress = true;
-    if (!useRecency && pkt->isRead() && !pkt->isWrite() &&
+    if (!useRecency && oracleInput.empty() && pkt->isRead() && !pkt->isWrite() &&
         !pkt->req->isInstFetch() && !pkt->req->isUncacheable()) {
         // The fill can follow other reads (including merges to this block).
         // Reuse the latest available snapshot for this exact block.
@@ -179,6 +269,8 @@ ReuseTieRRIP::getVictim(const ReplacementCandidates &candidates) const
     const auto &original = static_cast<const Line &>(*baseline->replacementData);
     if (!original.valid)
         return baseline;
+    if (!oracleInput.empty())
+        return oracleActive ? getOracleVictim(candidates, baseline) : baseline;
 
     auto *victim = baseline;
     const Line *chosen = &original;
