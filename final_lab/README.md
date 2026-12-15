@@ -9,6 +9,7 @@
 | [第 2.1 轮报告](round2.1/README.md) | 1-bit 同分策略，以及与 2-bit、3-bit SRRIP-FP 的比较。 |
 | [第 2.2 轮报告](round2.2/README.md) | 从真实同分候选学习 RRPV 转移历史，并比较原有和高压力缓存配置。 |
 | [第 2.3 轮报告](round2.3/README.md) | 十二项负载的统一缺失率与周期柱状图、两类理想参考和公开负载扩展筛选。 |
+| [Round 3 报告](round3/README.md) | 近期顺序与自适应的 RRIP 同分替换、纯 MRU 和等位宽 SRRIP 对照。 |
 | [公开负载来源与构建](workloads/README.md) | GAPBS、Stanford SNAP 和 Zstandard 的来源、输入与交叉编译命令。 |
 
 各轮子目录保存自己的入口、分析和运行输出。根目录的 [system.py](system.py) 配置模拟系统，[experiment.py](experiment.py) 管理实验负载和运行命令，[microbench.py](microbench.py) 生成共用的控制负载，[trace_io.py](trace_io.py) 解析共同格式，[charts.py](charts.py) 提供共用的图表绘制函数。`workloads/` 保存公开负载的共享资产。

@@ -29,10 +29,11 @@ from caches import L1DCache, L1ICache, L2Cache
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--ways", type=int, choices=(2, 4, 8), default=8)
 SRRIP_BITS = {"srrip": 2, "srrip-3bit": 3, "srrip-4bit": 4, "srrip-8bit": 8}
-RESCUE_MODES = {"pair-rrip": 0, "fixed-history": 1, "rescue-early": 2, "rescue": 3}
+RESCUE_MODES = {"pair-rrip": 0, "fixed-history": 1, "rescue-early": 2, "rescue": 3,
+                "tie-mru": 4, "adaptive-tie-mru": 5, "tie-tag-mru": 6}
 parser.add_argument("--policy", choices=(*SRRIP_BITS, *RESCUE_MODES,
                                         "recency", "prediction", "pure-eta",
-                                        "oracle-tie", "oracle-all"),
+                                        "oracle-tie", "oracle-all", "mru", "srrip-rank-budget"),
                     default="srrip")
 parser.add_argument("--oracle-input", type=Path)
 parser.add_argument("--roi", action="store_true", help="Measure one m5 work item")
@@ -61,9 +62,10 @@ system.l2cache.assoc = args.ways
 # Keep 256 sets and the same address-to-set mapping at both associativities.
 system.l2cache.size = f"{16 * args.ways}KiB"
 system.l2cache.prefetcher = NULL
-if args.policy in SRRIP_BITS:
+if args.policy in SRRIP_BITS or args.policy == "srrip-rank-budget":
     system.l2cache.replacement_policy = RRIPRP(
-        num_bits=SRRIP_BITS[args.policy], hit_priority=False,
+        num_bits=SRRIP_BITS.get(args.policy, 1 + args.ways.bit_length()),
+        hit_priority=False,
     )
 elif args.policy in RESCUE_MODES:
     from m5.objects import RescueRRIPRP
@@ -71,6 +73,10 @@ elif args.policy in RESCUE_MODES:
     system.l2cache.replacement_policy = RescueRRIPRP(
         num_bits=2, hit_priority=False, promotion_from=RESCUE_MODES[args.policy],
     )
+elif args.policy == "mru":
+    from m5.objects import MRURP
+
+    system.l2cache.replacement_policy = MRURP()
 else:
     from m5.objects import ReuseTieRRIPRP
 
